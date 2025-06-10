@@ -56,3 +56,4 @@ npm run build:prod
 - [Felix Andego][link-author]
 
 [link-author]: https://www.linkedin.com/in/felixandego# sophie-new-backend
+# sophie-new-frontend
