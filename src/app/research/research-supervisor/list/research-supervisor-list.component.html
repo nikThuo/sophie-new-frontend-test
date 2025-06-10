@@ -1,0 +1,72 @@
+<div>
+  <!-- Show results -->
+  <div class="app-section">
+    <div *ngIf="_research.currentStageId == 0 && isResearchStudent" class="text-right">
+      <i (click)="showAdd()" class="material-icons app-text-large app-text-action click-able">add</i>
+      <br>
+    </div>
+
+    <!-- Empty Results -->
+    <div *ngIf="results.length <= 0" class="app-section text-center">
+      <img class="app-icon-large app-icon-dark" src="../../../../images/ic_users.svg">
+      <br>
+      <br>
+      <p>No research supervisors to display</p>
+    </div>
+
+    <!-- Display the results -->
+    <div class="row">
+      <div class="col-md-6" *ngFor="let result of results">
+        <div class="research-supervisor">
+          <div class="row">
+            <!-- Avatar -->
+            <div class="col-xs-2">
+              <img *ngIf="!result.user.avatar.linkNormal" class="app-icon-avatar app-icon-medium app-view"
+                   src="../../../../images/default_avatar.png">
+              <img *ngIf="result.user.avatar.linkNormal" class="app-icon-avatar app-icon-medium app-view"
+                   [src]="result.user.avatar.linkNormal">
+            </div>
+
+            <!-- Name -->
+            <div class="col-xs-8">
+              <span *ngIf="result.user.firstName"
+                    class="app-text-primary app-text-medium">{{result.user.firstName}}</span>
+              <span *ngIf="result.user.lastName"
+                    class="app-text-primary app-text-medium">{{result.user.lastName}}</span>
+              <br>
+              <span *ngIf="result.user.email.email" class="app-text-secondary app-text-small">{{result.user.email.email}}</span>
+            </div>
+
+            <div class="col-xs-2">
+              <div *ngIf="_research.currentStageId == 0 && isResearchStudent" class="text-right" style="padding: 10px">
+                <i (click)="showDelete(result)" class="material-icons app-text-large app-text-action click-able">close</i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Add dialog -->
+    <bs-modal #modalAdd>
+      <bs-modal-header [showDismiss]="true">
+        <span class="app-text-primary app-text-large">Add Supervisor</span>
+      </bs-modal-header>
+      <bs-modal-body>
+        <research-supervisor-add [researchId]="_research.id" (onAdded)="onAdded($event)"></research-supervisor-add>
+      </bs-modal-body>
+    </bs-modal>
+
+    <!-- Delete dialog -->
+    <bs-modal #modalDelete>
+      <bs-modal-header [showDismiss]="true">
+        <span class="app-text-primary app-text-large">Remove Research Supervisor</span>
+      </bs-modal-header>
+      <bs-modal-body>
+        <research-supervisor-delete (onDeleted)="onDeleted($event)" [researchId]="_research.id"
+                                    [researchSupervisor]="researchSupervisorDelete"></research-supervisor-delete>
+      </bs-modal-body>
+    </bs-modal>
+  </div>
+</div>

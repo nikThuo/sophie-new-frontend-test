@@ -1,0 +1,89 @@
+<div>
+
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="list()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div class="app-content" *ngIf="progress.success">
+    <div class="row">
+      <div class="col-md-offset-2 col-md-8">
+        <div class="app-card">
+          <span class="app-text-large app-text-primary">Audit Log</span>
+          <div>
+            <div class="row">
+              <div class="col-xs-1">
+                <span class="app-text-small app-text-title">Id</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">User id</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">Entity Type</span>
+              </div>
+              <div class="col-xs-1">
+                <span class="app-text-small app-text-title">EntityId</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">Action</span>
+              </div>
+              <div class="col-xs-4">
+                <span class="app-text-small app-text-title">Date Action</span>
+              </div>
+            </div>
+
+            <div *ngFor="let result of results">
+              <hr>
+              <a class="click-able" (click)="showProfile(result.userId)">
+                <div class="row">
+                  <div class="col-xs-1">
+                    <span class="app-text-small app-text-secondary">{{result.id}}</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span *ngIf="result.userId" class="app-text-small app-text-secondary">{{result.userId}}</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span *ngIf="result.entityType"
+                          class="app-text-small app-text-secondary">{{result.entityType}}</span>
+                  </div>
+                  <div class="col-xs-1">
+                    <span *ngIf="result.entityId" class="app-text-small app-text-secondary">{{result.entityId}}</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span *ngIf="result.action" class="app-text-small app-text-secondary"
+                          [ngClass]="{'green': result.action == 'create', 'yellow': result.action == 'update', 'red': result.action == 'delete'}">
+                      {{result.action}}
+                    </span>
+                  </div>
+                  <div class="col-xs-4">
+                    <span *ngIf="result.dateAction"
+                          class="app-text-small app-text-secondary">{{(result.dateAction * 1000) | date:'short'}}</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- View user dialog -->
+            <bs-modal #modalProfile>
+              <bs-modal-header [showDismiss]="true">
+              </bs-modal-header>
+              <bs-modal-body>
+                <user-view [defaultTab]="'activity'" #userView (onCloseRequested)="onCloseProfileRequested($event)">
+                </user-view>
+              </bs-modal-body>
+            </bs-modal>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

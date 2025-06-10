@@ -1,0 +1,48 @@
+<!-- On loading research types failure-->
+<div *ngIf="!loadResearchTypesProgress.success" class="text-center app-section">
+
+  <!--Loading-->
+  <spinner [isVisible]="loadResearchTypesProgress.loading"></spinner>
+
+  <!--Error-->
+  <div *ngIf="loadResearchTypesProgress.failure">
+    <div class="angular-with-newlines" *ngIf="loadResearchTypesProgress.message">{{loadResearchTypesProgress.message}}</div>
+    <button class="btn btn-error" (click)="loadResearchTypes()">RETRY</button>
+  </div>
+</div>
+
+<!-- On research types loaded -->
+<div *ngIf="loadResearchTypesProgress.success" class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+    <!-- Research type -->
+    <div class="form-group">
+      <label class="center-block"> Research Type:
+        <select class="form-control" formControlName="researchTypeId">
+          <option *ngFor="let researchType of researchTypes" [value]="researchType.id">{{researchType.title}}</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- Research title -->
+    <div class="form-group">
+      <label>Research Title</label>
+      <input class="form-control" formControlName="title">
+    </div>
+
+    <!-- Research description-->
+    <div class="form-group">
+      <label>Research description</label>
+      <textarea class="form-control" formControlName="description" rows="3"></textarea>
+    </div>
+  </form>
+  <br>
+  <br>
+  <span class="alert" *ngIf="addResearchProgress.failure">{{addResearchProgress.message}}</span>
+  <span class="success" *ngIf="addResearchProgress.success">{{addResearchProgress.message}}</span>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="add()"
+            [disabled]="form.invalid || addResearchProgress.loading">Create
+    </button>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+{
+"version": 3,
+"mappings": "AAAA,SAAS;EACP,UAAU,EAAE,KAAK;EACjB,UAAU,EAAE,KAAK;EACjB,UAAU,EAAE,MAAM;EAClB,UAAU,EAAE,MAAM;EAClB,OAAO,EAAE,SAAS;;AAGpB,cAAc;EACZ,UAAU,EAAE,IAAI;;AAGlB,YAAY;EACV,WAAW,EAAE,IAAI",
+"sources": ["upload-comments.component.scss"],
+"names": [],
+"file": "upload-comments.component.css"
+}

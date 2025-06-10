@@ -1,0 +1,26 @@
+<div class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+    <!-- Title -->
+    <div class="form-group">
+      <label>Title</label>
+      <input class="form-control" formControlName="title">
+      <div class="error" *ngIf="form.get('title').invalid && !form.get('title').pristine">Title is required</div>
+    </div>
+
+    <!-- Link -->
+    <div class="form-group">
+      <label>Link</label>
+      <input class="form-control" formControlName="link">
+      <div class="error" *ngIf="form.get('link').invalid && !form.get('link').pristine">Please enter a valid link.</div>
+    </div>
+  </form>
+  <br>
+  <br>
+  <span class="error" *ngIf="progress.failure">{{progress.message}}</span>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="update()"
+            [disabled]="form.invalid || progress.loading">UPDATE
+    </button>
+  </div>
+</div>

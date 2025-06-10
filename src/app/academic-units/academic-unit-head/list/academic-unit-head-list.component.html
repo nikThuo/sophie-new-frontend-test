@@ -1,0 +1,115 @@
+<div>
+
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="list()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div class="app-section" *ngIf="progress.success">
+    <div *ngIf="canEdit" class="text-right">
+      <i (click)="showAdd()" class="material-icons app-text-large app-text-action click-able">add</i>
+      <br>
+    </div>
+    <div class="row">
+      <div class="col-xs-1">
+      </div>
+      <div class="col-xs-2">
+        <span class="app-text-small app-text-title">First Name</span>
+      </div>
+      <div class="col-xs-2">
+        <span class="app-text-small app-text-title">Last Name</span>
+      </div>
+      <div class="col-xs-2">
+        <span class="app-text-small app-text-title">Title</span>
+      </div>
+      <div class="col-xs-4">
+        <span class="app-text-small app-text-title">Email</span>
+      </div>
+    </div>
+    <hr>
+
+    <div *ngFor="let result of results">
+      <div class="row">
+        <div class="col-xs-1">
+          <div (click)="showProfile(result.userId)">
+            <img *ngIf="!result.user.avatar || !result.user.avatar.linkNormal" class="app-icon-avatar app-icon-small"
+                 src="../../../../images/default_avatar.png">
+            <img *ngIf="result.user.avatar && result.user.avatar.linkNormal" class="app-icon-avatar app-icon-small"
+                 [src]="result.user.avatar.linkNormal">
+          </div>
+        </div>
+        <div class="col-xs-2">
+          <div (click)="showProfile(result.userId)">
+            <span *ngIf="result.user.firstName"
+                  class="app-text-small app-text-secondary">{{result.user.firstName}}</span>
+          </div>
+        </div>
+        <div class="col-xs-2">
+          <div (click)="showProfile(result.userId)">
+            <span *ngIf="result.user.lastName" class="app-text-small app-text-secondary">{{result.user.lastName}}</span>
+          </div>
+        </div>
+        <div class="col-xs-2">
+          <div (click)="showProfile(result.userId)">
+            <span class="app-text-small app-text-secondary">{{result.title}}</span>
+          </div>
+        </div>
+        <div class="col-xs-4">
+          <div (click)="showProfile(result.userId)">
+            <span *ngIf="result.user.email" class="app-text-small app-text-secondary">{{result.user.email.email}}</span>
+          </div>
+        </div>
+        <div class="col-xs-1">
+          <div *ngIf="canEdit" class="dropdown text-right">
+            <i data-toggle="dropdown" class="material-icons app-text-large app-icon click-able">more_vert</i>
+
+            <ul class="dropdown-menu app-popup" aria-labelledby="dropdownMenu1">
+              <li class="click-able"><a (click)="showDelete(result)">Delete</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <hr>
+    </div>
+
+    <!-- View user dialog -->
+    <bs-modal #modalProfile>
+      <bs-modal-header [showDismiss]="true">
+      </bs-modal-header>
+      <bs-modal-body>
+        <user-view [defaultTab]="'basic'" #userView (onCloseRequested)="onCloseProfileRequested($event)"></user-view>
+      </bs-modal-body>
+    </bs-modal>
+
+    <!-- Add dialog -->
+    <bs-modal #modalAdd>
+      <bs-modal-header [showDismiss]="true">
+        <span class="app-text-primary app-text-large">Add Academic Unit Head</span>
+      </bs-modal-header>
+      <bs-modal-body>
+        <academic-unit-head-add (onAdded)="onAdded($event)"
+                                (onCloseRequested)="onCloseAddRequested($event)"></academic-unit-head-add>
+      </bs-modal-body>
+    </bs-modal>
+
+    <!-- Delete dialog -->
+    <bs-modal #modalDelete>
+      <bs-modal-header [showDismiss]="true">
+        <span class="app-text-primary app-text-large">Delete Academic Unit Head</span>
+      </bs-modal-header>
+      <bs-modal-body>
+        <academic-unit-head-delete (onDeleted)="onDeleted($event)"
+                                   [academicUnitHead]="academicUnitHeadDelete"></academic-unit-head-delete>
+      </bs-modal-body>
+    </bs-modal>
+  </div>
+</div>

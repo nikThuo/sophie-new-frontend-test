@@ -1,0 +1,184 @@
+@import "settings";
+
+body{
+  margin: 0;
+  padding: 0;
+  background: $colorBg;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: $textMedium;
+  color: $colorTextSecondary;
+}
+
+.form {
+  min-width: 150px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.text-right{
+  text-align: right;
+}
+
+.text-left{
+  text-align: left;
+}
+
+.text-center{
+  text-align: center;
+}
+
+.error{
+  color: $colorAlert;
+}
+
+.alert{
+  color: $colorAlert;
+}
+
+.success {
+  color: $colorSuccess
+}
+
+.active{
+  color: $colorPrimary;
+}
+
+.click-able{
+  cursor: pointer;
+}
+
+.content{
+  padding: $contentPadding;
+}
+
+/*********************************
+    Menu
+***********************************/
+.menu-bar{
+  background-color: $colorAction;
+  padding: 15px 20px;
+  -webkit-box-shadow: 0 8px 6px -6px #999;
+  -moz-box-shadow: 0 8px 6px -6px #999;
+  box-shadow: 0 8px 6px -6px #999;
+
+  a{
+    margin-right: 20px;
+    color: #b4b4b4;
+
+    &:hover{
+      color: #fff !important;
+    }
+  }
+
+
+}
+
+.menu-link{
+  color: #fff !important;
+
+  &:hover{
+    color: #fff !important;
+  }
+}
+
+.angular-with-newlines {
+  white-space: pre-wrap;
+}
+
+
+/*********************************
+    SCROLL BAR
+***********************************/
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: $colorBg;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: $colorIcon;
+}
+
+/*********************************
+    Popup menu
+***********************************/
+.app-popup{
+
+  a {
+    color: $colorTextSecondary !important;
+  }
+
+}
+
+/*********************************
+    Colors
+***********************************/
+
+.green{
+  color: #4CAF50;
+}
+
+.red {
+  color: #F44336;
+}
+
+.yellow {
+  color: #F9A825;
+}
+
+/***************************************
+     Buttons
+***************************************/
+.btn {
+  border: none;
+  font-weight: normal;
+  border-radius: 15px;
+  padding: 10px 25px;
+}
+
+.btn-primary{
+  background-color: $colorAction;
+
+  &:hover, &:focus {
+    background-color: $colorPrimary;
+    font-weight: normal;
+  }
+
+  &:disabled{
+    background-color: #cccccc;
+  }
+}
+
+.btn-green{
+  background-color: #4CAF50;
+  color: #fff;
+
+  &:hover, &:focus {
+    background-color: #388E3C;
+    font-weight: normal;
+  }
+
+  &:disabled{
+    background-color: #cccccc;
+  }
+}
+
+.btn-red{
+  background-color: #F44336;
+  color: #fff;
+
+  &:hover, &:focus {
+    background-color: #D32F2F;
+    font-weight: normal;
+  }
+
+  &:disabled{
+    background-color: #cccccc;
+  }
+}

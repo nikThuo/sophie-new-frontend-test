@@ -1,0 +1,97 @@
+/*
+* Customizing bootstrap
+*/
+/* navbar */
+.navbar-default {
+  background-color: #fff;
+  border-color: #fff; }
+
+/* navbar height */
+.navbar {
+  min-height: 70px;
+  -webkit-box-shadow: 0 8px 6px -9px #999;
+  -moz-box-shadow: 0 8px 6px -9px #999;
+  box-shadow: 0 8px 6px -9px #999;
+  text-align: center;
+  color: #afafaf; }
+
+.navbar-brand {
+  padding: 0 15px;
+  height: 70px;
+  line-height: 70px; }
+
+.navbar-default .navbar-nav > li > a.active {
+  color: #009688; }
+
+#links {
+  margin: 15px; }
+
+/*
+* Brand icon
+*/
+.brand-icon {
+  width: 165px;
+  height: 70px; }
+
+#hamburger {
+  margin: 20px; }
+
+.profile {
+  margin-right: 20px;
+  margin-top: 20px;
+  margin-left: 25px; }
+
+.search {
+  font-size: 20px;
+  color: inherit; }
+
+.search-link {
+  margin-top: 15px; }
+
+.bell {
+  font-size: 20px;
+  color: #afafaf;
+  margin-top: 30px;
+  margin-right: 10px;
+  margin-left: 10px;
+  cursor: pointer; }
+  .bell:hover {
+    color: #636363; }
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; }
+
+.profile-launch {
+  cursor: pointer; }
+
+.caret-toggle {
+  width: 5px;
+  height: 5px; }
+
+.button {
+  display: inline-block;
+  /* Inline elements with width and height. TL;DR they make the icon buttons stack from left-to-right instead of top-to-bottom */
+  position: relative;
+  /* All 'absolute'ly positioned elements are relative to this one */
+  padding: 2px 5px;
+  /* Add some padding so it looks nice */ }
+
+/* Make the badge float in the top right corner of the button */
+.button__badge {
+  cursor: pointer;
+  background-color: #f8605e;
+  border-radius: 50%;
+  color: white;
+  padding: 3px 5px;
+  font-size: 10px;
+  font-weight: bold;
+  position: absolute;
+  /* Position the badge within the relatively positioned button */
+  top: 0;
+  right: 0;
+  margin-top: 20px;
+  margin-right: 5px; }
+
+/*# sourceMappingURL=nav.component.css.map */

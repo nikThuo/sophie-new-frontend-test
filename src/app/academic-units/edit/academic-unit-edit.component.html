@@ -1,0 +1,34 @@
+<div class="app-content app-text-small app-text-secondary">
+
+  <!-- Parent Academic unit-->
+  <div class="app-section" *ngIf="parentAcademicUnit">
+    <span class="app-text-secondary app-text-small">Parent Academic Unit</span>
+    <br>
+    <span class="app-text-primary app-text-medium">{{parentAcademicUnit.title}}</span>
+    <br>
+    <span class="app-text-secondary app-text-small">{{parentAcademicUnit.type}}</span>
+  </div>
+
+  <form [formGroup]="form" class="form">
+
+    <!-- Title -->
+    <div class="form-group">
+      <label>Title</label>
+      <input class="form-control" formControlName="title">
+    </div>
+
+    <!-- Short Form -->
+    <div class="form-group">
+      <label>Short Form</label>
+      <input type="text" class="form-control" formControlName="shortForm">
+    </div>
+  </form>
+  <br>
+  <br>
+  <span class="alert" *ngIf="progress.failure">{{progress.message}}</span>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="update()"
+            [disabled]="form.invalid || progress.loading">UPDATE
+    </button>
+  </div>
+</div>

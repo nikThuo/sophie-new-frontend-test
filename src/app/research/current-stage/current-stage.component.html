@@ -1,0 +1,38 @@
+<!-- Uploads -->
+<div *ngIf="selectedStage.researchStageUploads.length > 0">
+  <br>
+  <span class="app-text-secondary app-text-medium">&nbsp;&nbsp; Uploads</span>
+  <div class="row">
+    <div class="col-xs-4" *ngFor="let upload of selectedStage.researchStageUploads;">
+      <research-upload (onStudentUploadUpdated)="onStudentUploadUpdated($event)"
+                       [studentId]="research.studentId" [researchStageUpload]="upload"
+                       [researchId]="research.id" [enabled]="inputEnabled" [isSupervisor]="isResearchSupervisor"></research-upload>
+    </div>
+  </div>
+</div>
+
+<!-- Research stage check marks -->
+<div *ngIf="checkMarks.length > 0">
+  <br>
+  <span class="app-text-secondary app-text-medium">&nbsp;&nbsp; Research Stage Marks</span>
+  <check-marks [researchId]="research.id" [userId]="_user.id" [checkMarks]="checkMarks"
+               (onUpdated)="onCheckMarksUpdate($event)" [enabled]="inputEnabled"></check-marks>
+</div>
+
+
+<!-- Resources -->
+<div *ngIf="selectedStage.researchStageResources.length > 0">
+  <br>
+  <span class="app-text-secondary app-text-medium">&nbsp;&nbsp; Research Stage Resources</span>
+  <div class="app-card">
+    <div *ngFor="let researchStageResource of selectedStage.researchStageResources; let index=index; let last=last;">
+                            <span
+                              class="app-text-medium app-text-secondary">{{researchStageResource.resource.title}}</span>
+      <br>
+      <a class="app-text-small" href="{{researchStageResource.resource.link}}" target="_blank">
+        {{researchStageResource.resource.link}}</a>
+      <br>
+      <br>
+    </div>
+  </div>
+</div>

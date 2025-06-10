@@ -1,0 +1,38 @@
+<div class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+    <!-- Title -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">Title</label>
+      <input class="form-control" formControlName="title">
+    </div>
+
+    <!-- Type -->
+    <div class="form-group">
+      <label class="center-block"> Type:
+        <select class="form-control" formControlName="type">
+          <option *ngFor="let type of types" [value]="type.value">{{type.name}}</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">Description</label>
+      <textarea class="form-control" formControlName="description" rows="2"></textarea>
+    </div>
+
+    <!-- Approval required -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">
+        <input formControlName="approvalRequired" type="checkbox" value="true"> Approval Required
+      </label>
+    </div>
+  </form>
+  <br>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="add()"
+            [disabled]="form.invalid">ADD
+    </button>
+  </div>
+</div>

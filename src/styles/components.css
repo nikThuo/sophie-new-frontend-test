@@ -1,0 +1,109 @@
+/*------------------------------------
+    Settings
+-------------------------------------*/
+.app-text-primary {
+  color: #212121; }
+
+.app-text-secondary {
+  color: #757575; }
+
+.app-text-title {
+  color: #B72B38; }
+
+.app-text-action {
+  color: #344f9f; }
+
+.app-text-small {
+  font-size: 14px; }
+
+.app-text-medium {
+  font-size: 18px; }
+
+.app-text-large {
+  font-size: 26px; }
+
+.app-text-very-large {
+  font-size: 32px; }
+
+.app-icon {
+  fill: #afafaf !important; }
+
+.app-icon-dark {
+  fill: #B72B38 !important; }
+
+.app-icon-light {
+  fill: #fff !important; }
+
+.app-icon-small {
+  width: 24px;
+  height: 24px; }
+
+.app-icon-medium {
+  width: 36px;
+  height: 36px; }
+
+.app-icon-large {
+  width: 48px;
+  height: 48px; }
+
+.app-icon-avatar {
+  border-radius: 50%; }
+
+.app-view {
+  margin: 10px; }
+
+.app-bg {
+  background: #eee; }
+
+.app-content {
+  padding: 20px; }
+
+.app-section {
+  padding: 20px 0; }
+
+.app-container {
+  margin: 30px auto;
+  padding: 20px;
+  min-height: 500px;
+  width: 500px; }
+
+.app-card-item {
+  min-height: 70px; }
+
+.card-content {
+  height: 90px;
+  overflow: hidden; }
+
+.app-tabs {
+  border-bottom: solid #cbcbcb 1px;
+  /* Change the link color to #111 (black) on hover */ }
+  .app-tabs ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; }
+  .app-tabs li a {
+    display: block;
+    font-size: 14px;
+    text-align: center;
+    padding: 10px 25px;
+    color: #757575;
+    text-decoration: none;
+    cursor: pointer; }
+  .app-tabs li a:hover {
+    color: #B72B38; }
+  .app-tabs li a.active {
+    color: #B72B38;
+    border-bottom: solid #B72B38 4px; }
+  .app-tabs .tab {
+    float: left; }
+
+.app-card {
+  background-color: white;
+  padding: 20px;
+  margin: 10px;
+  -webkit-box-shadow: 0 8px 6px -9px #999;
+  -moz-box-shadow: 0 8px 6px -9px #999;
+  box-shadow: 0 8px 6px -9px #999; }
+
+/*# sourceMappingURL=components.css.map */

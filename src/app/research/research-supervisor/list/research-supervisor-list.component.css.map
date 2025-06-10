@@ -1,0 +1,7 @@
+{
+"version": 3,
+"mappings": "AAAA,oBAAoB;EAClB,OAAO,EAAE,IAAI;EACb,UAAU,EAAE,IAAI;EAChB,MAAM,EAAE,IAAI;EACZ,aAAa,EAAE,IAAI",
+"sources": ["research-supervisor-list.component.scss"],
+"names": [],
+"file": "research-supervisor-list.component.css"
+}

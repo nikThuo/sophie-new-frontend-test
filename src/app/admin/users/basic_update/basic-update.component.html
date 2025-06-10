@@ -1,0 +1,72 @@
+<div class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+    <!-- Username -->
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" class="form-control" formControlName="username">
+    </div>
+
+    <div class="row">
+      <div class="col-xs-6">
+        <!-- FirstName -->
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" class="form-control" formControlName="firstName">
+        </div>
+      </div>
+      <div class="col-xs-6">
+        <!-- Last Name -->
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" class="form-control" formControlName="lastName">
+        </div>
+      </div>
+    </div>
+
+    <!-- Role -->
+    <div class="form-group">
+      <label class="center-block"> Role:
+        <select class="form-control" formControlName="role">
+          <option *ngFor="let role of roles" [value]="role.value">{{role.name}}</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <div class="col-xs-6">
+        <!-- Telephone -->
+        <div class="form-group">
+          <label>Telephone</label>
+          <input type="text" class="form-control" formControlName="telephone">
+        </div>
+      </div>
+
+      <div class="col-xs-6">
+        <!-- Gender -->
+        <div class="form-group">
+          <label class="center-block"> Gender:
+            <select class="form-control" formControlName="gender">
+              <option *ngFor="let gender of genders" [value]="gender.value">{{gender.name}}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Date Of Birth -->
+    <div class="form-group date-picker" >
+      <label>Date of Birth</label>
+      <my-date-picker [selDate]="selDate" [options]="myDatePickerOptions" (dateChanged)="onDateChanged($event)"></my-date-picker>
+    </div>
+  </form>
+  <br>
+  <br>
+  <span class="alert" *ngIf="progress.failure">{{progress.message}}</span>
+  <span class="success" *ngIf="progress.success">{{progress.message}}</span>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="update()"
+            [disabled]="form.invalid || progress.loading">UPDATE
+    </button>
+  </div>
+</div>

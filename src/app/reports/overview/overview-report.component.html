@@ -1,0 +1,62 @@
+<div>
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="load()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div class="app-content" *ngIf="progress.success">
+    <div id="report-overview">
+      <div class="row">
+
+        <!-- Total project count -->
+        <div class="col-md-3">
+          <div class="report-content app-card text-center project-count">
+            <span class="app-text-primary app-text-very-large">{{report.total_project_count}}</span>
+            <br>
+            <br>
+            <span class="app-text-secondary app-text-medium">RESEARCH PROJECTS</span>
+          </div>
+        </div>
+
+        <!-- Project count per project type -->
+        <div class="col-md-5">
+          <div class="report-content app-card report-research-types">
+            <span class="app-text-title app-text-small">COUNT PER RESEARCH TYPE</span>
+            <br>
+            <br>
+            <div style="display: block">
+              <canvas baseChart
+                      [data]="researchTypeData"
+                      [labels]="researchTypeLabels"
+                      [chartType]="chartType"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project count per progress range -->
+        <div class="col-md-4">
+          <div class="report-content app-card">
+            <span class="app-text-title app-text-small">RESEARCH PROGRESS COUNT</span>
+            <br>
+            <br>
+            <canvas baseChart #myChart="base-chart" height="200px"
+                    [datasets]="progressRangeData"
+                    [labels]="progressRangeLabels"
+                    [options]="barChartOptions"
+                    [legend]="barChartLegend"
+                    [chartType]="progressRangeChartType"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

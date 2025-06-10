@@ -1,0 +1,125 @@
+<div>
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="list()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div class="app-content" *ngIf="progress.success">
+    <div class="row">
+      <div class="col-md-offset-2 col-md-8">
+        <div class="app-card">
+          <span class="app-text-large app-text-primary">Academic Units</span>
+          <div *ngIf="canEdit" class="text-right">
+            <button [disabled]="progressUpdate.loading" (click)="updateAcademicUnits()" class="btn btn-primary">Update</button>
+            <br>
+            <br>
+            <i (click)="showAdd()" class="material-icons app-text-large app-text-action click-able">add</i>
+          </div>
+          <div>
+            <div class="row">
+              <div class="col-xs-1">
+                <span class="app-text-small app-text-title">Id</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">Type</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">Short Form</span>
+              </div>
+              <div class="col-xs-4">
+                <span class="app-text-small app-text-title">Title</span>
+              </div>
+            </div>
+
+            <div *ngFor="let result of results">
+              <hr>
+              <div class="row">
+                <div class="col-xs-1">
+                  <a [routerLink]="result.id">
+                    <div>
+                      <span class="app-text-small app-text-secondary">{{result.id}}</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-xs-2">
+                  <a [routerLink]="result.id">
+                    <div>
+                      <span *ngIf="result.type" class="app-text-small app-text-secondary">{{result.type}}</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-xs-2">
+                  <a [routerLink]="result.id">
+                    <div>
+                        <span *ngIf="result.shortForm"
+                              class="app-text-small app-text-secondary">{{result.shortForm}}</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-xs-5">
+                  <a [routerLink]="result.id">
+                    <div>
+                      <span *ngIf="result.title" class="app-text-small app-text-secondary">{{result.title}}</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-xs-2">
+                  <div *ngIf="canEdit" class="dropdown text-right">
+                    <i data-toggle="dropdown" class="material-icons app-text-large app-icon click-able">more_vert</i>
+
+                    <ul class="dropdown-menu app-popup" aria-labelledby="dropdownMenu1">
+                      <li class="click-able"><a (click)="showUpdate(result)">Edit</a></li>
+                      <hr>
+                      <li class="click-able"><a (click)="showDelete(result)">Delete</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add dialog -->
+      <bs-modal #modalAdd>
+        <bs-modal-header [showDismiss]="true">
+          <span class="app-text-primary app-text-large">Add Academic Unit</span>
+        </bs-modal-header>
+        <bs-modal-body>
+          <academic-unit-add (onAdded)="onAdded($event)"
+                             (onCloseRequested)="onCloseAddRequested($event)"></academic-unit-add>
+        </bs-modal-body>
+      </bs-modal>
+
+      <!-- Delete dialog -->
+      <bs-modal #modalDelete>
+        <bs-modal-header [showDismiss]="true">
+          <span class="app-text-primary app-text-large">Delete Academic Unit</span>
+        </bs-modal-header>
+        <bs-modal-body>
+          <academic-unit-delete (onDeleted)="onDeleted($event)"
+                                [academicUnit]="academicUnitDelete"></academic-unit-delete>
+        </bs-modal-body>
+      </bs-modal>
+
+      <!-- Update dialog -->
+      <bs-modal #modalUpdate>
+        <bs-modal-header [showDismiss]="true">
+          <span class="app-text-primary app-text-large">Edit Academic Unit</span>
+        </bs-modal-header>
+        <bs-modal-body>
+          <academic-unit-edit (onUpdated)="onUpdated($event)" [academicUnit]="academicUnitUpdate"></academic-unit-edit>
+        </bs-modal-body>
+      </bs-modal>
+    </div>
+  </div>
+</div>

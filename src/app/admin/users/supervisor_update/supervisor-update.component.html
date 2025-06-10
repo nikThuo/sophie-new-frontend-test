@@ -1,0 +1,53 @@
+<div class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+    <!-- Institution Affiliation -->
+    <div class="form-group">
+      <label>Institution Affiliation</label>
+      <input type="text" class="form-control" formControlName="institutionAffiliation">
+    </div>
+
+    <!-- Date of Contract -->
+    <div class="form-group date-picker" >
+      <label>Date of contract</label>
+      <my-date-picker [selDate]="selDate" [options]="myDatePickerOptions" (dateChanged)="onDateChanged($event)"></my-date-picker>
+    </div>
+
+    <div class="row">
+      <div class="col-xs-6">
+        <!-- Contract Renewed -->
+        <div class="checkbox">
+          <label>
+            <input formControlName="contractRenewed" type="checkbox"> Contract Renewed
+          </label>
+        </div>
+      </div>
+      <div class="col-xs-6">
+        <!-- External-->
+        <div class="checkbox">
+          <label>
+            <input formControlName="external" type="checkbox"> External
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <br>
+
+    <!-- Publications -->
+    <div class="form-group">
+      <label>Publications</label>
+      <textarea class="form-control" formControlName="publications" rows="5"></textarea>
+    </div>
+
+  </form>
+  <br>
+  <br>
+  <span class="alert" *ngIf="progress.failure">{{progress.message}}</span>
+  <span class="success" *ngIf="progress.success">{{progress.message}}</span>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="update()"
+            [disabled]="form.invalid || progress.loading">UPDATE
+    </button>
+  </div>
+</div>

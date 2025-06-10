@@ -1,0 +1,30 @@
+<div>
+  <div class="app-card">
+    <div class="check-marks">
+      <div *ngFor="let checkMark of _checkMarks; let index = index;">
+
+        <!-- Checkbox -->
+        <div class="form-group">
+          <label class="app-text-small app-text-secondary">
+            <input type="checkbox" [(ngModel)]="userCheckMarks[index].checked"> {{checkMark.title}}
+          </label>
+        </div>
+        <p class="app-text-small app-text-secondary">
+          {{checkMark.description}}</p>
+
+        <!-- Input --->
+        <div *ngIf="checkMark.hasInput" class="form-group">
+          <textarea class="form-control" rows="2" [(ngModel)]="userCheckMarks[index].input"></textarea>
+        </div>
+      </div>
+      <br>
+      <span class="error" *ngIf="updateProgress.failure">{{updateProgress.message}}</span>
+      <span class="success" *ngIf="updateProgress.success">{{updateProgress.message}}</span>
+      <div class="text-right">
+        <button class="btn btn-primary" (click)="update()"
+                [disabled]="updateProgress.loading || !_enabled">UPDATE
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

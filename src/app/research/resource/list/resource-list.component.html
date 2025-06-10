@@ -1,0 +1,105 @@
+<div>
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="list()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div class="app-content" *ngIf="progress.success">
+    <div class="row">
+      <div class="col-md-offset-2 col-md-8">
+        <div class="app-card">
+          <span class="app-text-large app-text-primary">Resources</span>
+          <div class="text-right" *ngIf="canEdit">
+            <i (click)="showAdd()" class="material-icons app-text-large app-text-action click-able">add</i>
+          </div>
+          <div>
+            <div class="row">
+              <div class="col-xs-1">
+                <span class="app-text-small app-text-title">Id</span>
+              </div>
+              <div class="col-xs-3">
+                <span class="app-text-small app-text-title">Title</span>
+              </div>
+              <div class="col-xs-4">
+                <span class="app-text-small app-text-title">Link</span>
+              </div>
+              <div class="col-xs-3">
+                <span class="app-text-small app-text-title">Date Created</span>
+              </div>
+            </div>
+
+            <div *ngFor="let result of results">
+              <hr>
+              <div class="row">
+                <div class="col-xs-1">
+                  <span class="app-text-small app-text-secondary">{{result.id}}</span>
+                </div>
+                <div class="col-xs-3">
+                  <span *ngIf="result.title" class="app-text-small app-text-secondary">{{result.title}}</span>
+                </div>
+                <div class="col-xs-4">
+                  <a class="app-text-small" href="{{result.link}}" target="_blank">{{result.link}}</a>
+                </div>
+                <div class="col-xs-3">
+                    <span *ngIf="result.dateCreated"
+                          class="app-text-small app-text-secondary">{{(result.dateCreated * 1000) | date:'short'}}</span>
+                </div>
+                <div class="col-xs-1">
+                  <div *ngIf="canEdit" class="dropdown text-right">
+                    <i data-toggle="dropdown" class="material-icons app-text-large app-icon click-able">more_vert</i>
+
+                    <ul class="dropdown-menu app-popup" aria-labelledby="dropdownMenu1">
+                      <li class="click-able"><a (click)="showUpdate(result)">Edit</a></li>
+                      <hr>
+                      <li class="click-able"><a (click)="showDelete(result)">Delete</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add dialog -->
+    <bs-modal #modalAdd>
+      <bs-modal-header [showDismiss]="true">
+        <span class="app-text-primary app-text-large">Add Resource</span>
+      </bs-modal-header>
+      <bs-modal-body>
+        <resource-add (onAdded)="onAdded($event)" (onCloseRequested)="onCloseAddRequested($event)"></resource-add>
+      </bs-modal-body>
+    </bs-modal>
+
+    <!-- Delete dialog -->
+    <bs-modal #modalDelete>
+      <bs-modal-header [showDismiss]="true">
+        <span class="app-text-primary app-text-large">Delete Resource</span>
+      </bs-modal-header>
+      <bs-modal-body>
+        <resource-delete (onDeleted)="onDeleted($event)"
+                         [resource]="deleteResource"></resource-delete>
+      </bs-modal-body>
+    </bs-modal>
+
+    <!-- Update dialog -->
+    <bs-modal #modalUpdate>
+      <bs-modal-header [showDismiss]="true">
+        <span class="app-text-primary app-text-large">Edit Resource</span>
+      </bs-modal-header>
+      <bs-modal-body>
+        <resource-edit (onUpdated)="onUpdated($event)" [resource]="resourceUpdate"></resource-edit>
+      </bs-modal-body>
+    </bs-modal>
+  </div>
+</div>

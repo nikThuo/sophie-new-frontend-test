@@ -1,0 +1,7 @@
+{
+"version": 3,
+"mappings": "AAAA,cAAc;EACZ,UAAU,EAAE,KAAK;EACjB,UAAU,EAAE,MAAM",
+"sources": ["research-user-list.component.scss"],
+"names": [],
+"file": "research-user-list.component.css"
+}

@@ -1,0 +1,395 @@
+<div>
+  <div class="col-md-offset-2 col-md-8">
+    <div class="app-card">
+
+      <span class="app-text-large app-text-primary">Add New Research Type</span>
+      <br>
+
+      <!-- Title -->
+      <div class="form-group">
+        <label class="app-text-small app-text-secondary">Title</label>
+        <input class="form-control" [(ngModel)]="result.title">
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label class="app-text-small app-text-secondary">Description</label>
+        <textarea class="form-control" [(ngModel)]="result.description" rows="2"></textarea>
+      </div>
+
+      <!-- Research type check mark -->
+      <div class="app-section">
+        <span class="app-text-action app-text-small text-uppercase">Research type check marks</span>
+        <div class="text-right">
+          <i (click)="showResearchTypeCheckMarkAdd()" class="material-icons app-text-large app-text-action click-able">add</i>
+        </div>
+        <hr>
+        <div class="row">
+          <div class="col-xs-1">
+            <span class="app-text-small app-text-title">Id</span>
+          </div>
+          <div class="col-xs-4">
+            <span class="app-text-small app-text-title">Title</span>
+          </div>
+          <div class="col-xs-4">
+            <span class="app-text-small app-text-title">Description</span>
+          </div>
+          <div class="col-xs-2">
+            <span class="app-text-small app-text-title">Has input</span>
+          </div>
+          <div>
+
+          </div>
+        </div>
+        <div *ngFor="let researchTypeCheckMark of result.researchTypeCheckMarks; let i=index;">
+          <hr>
+          <div class="row">
+            <div class="col-xs-1">
+              <span *ngIf="researchTypeCheckMark.id" class="app-text-small app-text-primary">{{researchTypeCheckMark.id}}</span>
+            </div>
+            <div class="col-xs-4">
+              <span *ngIf="researchTypeCheckMark.checkmark.title" class="app-text-small app-text-primary">{{researchTypeCheckMark.checkmark.title}}</span>
+            </div>
+            <div class="col-xs-4">
+              <span *ngIf="researchTypeCheckMark.checkmark.description" class="app-text-small app-text-primary">{{researchTypeCheckMark.checkmark.description}}</span>
+            </div>
+            <div class="col-xs-2">
+              <span *ngIf="researchTypeCheckMark.checkmark.hasInput" class="app-text-small app-text-primary">{{researchTypeCheckMark.checkmark.hasInput}}</span>
+            </div>
+            <div class="col-xs-1 text-right">
+              <i (click)="removeResearchTypeCheckMark(i)" class="material-icons app-text-large app-icon click-able">clear</i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Research stage -->
+      <div class="app-section">
+        <span class="app-text-action app-text-small text-uppercase">Research stages</span>
+        <div class="text-right">
+          <i (click)="showResearchStageAdd()" class="material-icons app-text-large app-text-action click-able">add</i>
+        </div>
+        <hr>
+        <div class="row">
+          <div class="col-xs-1">
+            <span class="app-text-small app-text-title">Id</span>
+          </div>
+          <div class="col-xs-4">
+            <span class="app-text-small app-text-title">Title</span>
+          </div>
+          <div class="col-xs-4">
+            <span class="app-text-small app-text-title">Description</span>
+          </div>
+          <div class="col-xs-2">
+            <span class="app-text-small app-text-title">Time Limit</span>
+          </div>
+          <div class="col-xs-x">
+          </div>
+        </div>
+        <div *ngFor="let researchStage of result.researchStages; let i=index;">
+          <hr>
+          <div class="row">
+            <div class="col-xs-1">
+              <span *ngIf="researchStage.id" class="app-text-small app-text-primary">{{researchStage.id}}</span>
+            </div>
+            <div class="col-xs-4">
+                  <span *ngIf="researchStage.title"
+                        class="app-text-small app-text-primary">{{researchStage.title}}</span>
+            </div>
+            <div class="col-xs-4">
+              <span *ngIf="researchStage.description" class="app-text-small app-text-primary">{{researchStage.description}}</span>
+            </div>
+            <div class="col-xs-2">
+              <span *ngIf="researchStage.timeLimit"
+                    class="app-text-small app-text-primary">{{researchStage.timeLimit / 2592000}} months</span>
+            </div>
+            <div class="col-xs-1 text-right">
+              <i (click)="removeResearchStage(i)" class="material-icons app-text-large app-icon click-able">clear</i>
+            </div>
+          </div>
+
+          <!-- Research stage Upload -->
+          <div class="app-section">
+            <div class="row">
+              <div class="col-md-offset-1 col-md-11">
+                <hr>
+                <span class="app-text-title app-text-small text-uppercase">Research stage uploads</span>
+                <div class="text-right">
+                  <i (click)="showResearchStageUploadAdd(i)"
+                     class="material-icons app-text-large app-text-action click-able">add</i>
+                </div>
+                <hr>
+                <div class="row">
+                  <div class="col-xs-1">
+                    <span class="app-text-small app-text-title">Id</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span class="app-text-small app-text-title">Title</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span class="app-text-small app-text-title">Type</span>
+                  </div>
+                  <div class="col-xs-3">
+                    <span class="app-text-small app-text-title">Description</span>
+                  </div>
+                  <div class="col-xs-3">
+                    <span class="app-text-small app-text-title">Approval Required</span>
+                  </div>
+                  <div class="col-xs-1">
+                  </div>
+                </div>
+                <div *ngFor="let researchStageUpload of researchStage.researchStageUploads">
+                  <hr>
+                  <div class="row">
+                    <div class="col-xs-1">
+                      <span *ngIf="researchStageUpload.id" class="app-text-small app-text-secondary">{{researchStageUpload.id}}</span>
+                    </div>
+                    <div class="col-xs-2">
+                      <span *ngIf="researchStageUpload.title" class="app-text-small app-text-secondary">{{researchStageUpload.title}}</span>
+                    </div>
+                    <div class="col-xs-2">
+                      <span *ngIf="researchStageUpload.type" class="app-text-small app-text-secondary">{{researchStageUpload.type}}</span>
+                    </div>
+                    <div class="col-xs-3">
+                      <span *ngIf="researchStageUpload.description" class="app-text-small app-text-secondary">{{researchStageUpload.description}}</span>
+                    </div>
+                    <div class="col-xs-3">
+                      <span *ngIf="researchStageUpload.approvalRequired" class="app-text-small app-text-secondary">{{researchStageUpload.approvalRequired}}</span>
+                    </div>
+                    <div class="col-xs-1 text-right">
+                      <i (click)="removeResearchStageUpload(i, j)"
+                         class="material-icons app-text-large app-icon click-able">clear</i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Research stage check mark -->
+          <div class="app-section">
+            <div class="row">
+              <div class="col-md-offset-1 col-md-11">
+                <hr>
+                <span class="app-text-title app-text-small text-uppercase">Research stage check marks</span>
+                <div class="text-right">
+                  <i (click)="showResearchStageCheckMarkAdd(i)"
+                     class="material-icons app-text-large app-text-action click-able">add</i>
+                </div>
+                <hr>
+                <div class="row">
+                  <div class="col-xs-1">
+                    <span class="app-text-small app-text-title">Id</span>
+                  </div>
+                  <div class="col-xs-4">
+                    <span class="app-text-small app-text-title">Title</span>
+                  </div>
+                  <div class="col-xs-4">
+                    <span class="app-text-small app-text-title">Description</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span class="app-text-small app-text-title">Has input</span>
+                  </div>
+                  <div class="col-xs-1">
+                  </div>
+                </div>
+                <div *ngFor="let researchStageCheckMark of researchStage.researchStageCheckMarks; let j = index;">
+                  <hr>
+                  <div class="row">
+                    <div class="col-xs-1">
+                      <span *ngIf="researchStageCheckMark.id" class="app-text-small app-text-secondary">{{researchStageCheckMark.id}}</span>
+                    </div>
+                    <div class="col-xs-4">
+                          <span *ngIf="researchStageCheckMark.checkmark.title"
+                                class="app-text-small app-text-secondary">{{researchStageCheckMark.checkmark.title}}</span>
+                    </div>
+                    <div class="col-xs-4">
+                          <span *ngIf="researchStageCheckMark.checkmark.description"
+                                class="app-text-small app-text-secondary">{{researchStageCheckMark.checkmark.description}}</span>
+                    </div>
+                    <div class="col-xs-2">
+                          <span *ngIf="researchStageCheckMark.checkmark.hasInput"
+                                class="app-text-small app-text-secondary">{{researchStageCheckMark.checkmark.hasInput}}</span>
+                    </div>
+                    <div class="col-xs-1 text-right">
+                      <i (click)="removeResearchStageCheckMark(i, j)"
+                         class="material-icons app-text-large app-icon click-able">clear</i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Research stage Reminder -->
+          <div class="app-section">
+            <div class="row">
+              <div class="col-md-offset-1 col-md-11">
+                <hr>
+                <span class="app-text-title app-text-small text-uppercase">Research stage reminders</span>
+                <div class="text-right">
+                  <i (click)="showResearchStageReminderAdd(i)"
+                     class="material-icons app-text-large app-text-action click-able">add</i>
+                </div>
+                <hr>
+                <div class="row">
+                  <div class="col-xs-1">
+                    <span class="app-text-small app-text-title">Id</span>
+                  </div>
+                  <div class="col-xs-5">
+                    <span class="app-text-small app-text-title">Time After Stage Start</span>
+                  </div>
+                  <div class="col-xs-5">
+                    <span class="app-text-small app-text-title">message</span>
+                  </div>
+                  <div class="col-xs-1">
+                  </div>
+                </div>
+                <div *ngFor="let researchStageReminder of researchStage.researchStageReminders">
+                  <hr>
+                  <div class="row">
+                    <div class="col-xs-1">
+                      <span *ngIf="researchStageReminder.id" class="app-text-small app-text-secondary">{{researchStageReminder.id}}</span>
+                    </div>
+                    <div class="col-xs-5">
+                          <span *ngIf="researchStageReminder.timeAfterStageStart"
+                                class="app-text-small app-text-secondary">{{researchStageReminder.timeAfterStageStart / 2592000}} months</span>
+                    </div>
+                    <div class="col-xs-5">
+                      <span *ngIf="researchStageReminder.message" class="app-text-small app-text-secondary">{{researchStageReminder.message}}</span>
+                    </div>
+                    <div class="col-xs-1 text-right">
+                      <i (click)="removeResearchStageReminder(i, j)"
+                         class="material-icons app-text-large app-icon click-able">clear</i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Research stage Resource -->
+          <div class="app-section">
+            <div class="row">
+              <div class="col-md-offset-1 col-md-11">
+                <hr>
+                <span class="app-text-title app-text-small text-uppercase">Research stage resources</span>
+                <div class="text-right">
+                  <i (click)="showResearchStageResourceAdd(i)"
+                     class="material-icons app-text-large app-text-action click-able">add</i>
+                </div>
+                <hr>
+                <div class="row">
+                  <div class="col-xs-1">
+                    <span class="app-text-small app-text-title">Id</span>
+                  </div>
+                  <div class="col-xs-5">
+                    <span class="app-text-small app-text-title">Title</span>
+                  </div>
+                  <div class="col-xs-5">
+                    <span class="app-text-small app-text-title">Link</span>
+                  </div>
+                  <div class="col-xs-1">
+                  </div>
+                </div>
+                <div *ngFor="let researchStageResource of researchStage.researchStageResources">
+                  <hr>
+                  <div class="row">
+                    <div class="col-xs-1">
+                      <span *ngIf="researchStageResource.id" class="app-text-small app-text-secondary">{{researchStageResource.id}}</span>
+                    </div>
+                    <div class="col-xs-5">
+                      <span *ngIf="researchStageResource.resource.title" class="app-text-small app-text-secondary">{{researchStageResource.resource.title}}</span>
+                    </div>
+                    <div class="col-xs-5">
+                      <a *ngIf="researchStageResource.resource.link" class="app-text-small"
+                         href="{{researchStageResource.resource.link}}" target="_blank">{{researchStageResource.resource.link}}</a>
+                    </div>
+                    <div class="col-xs-1 text-right">
+                      <i (click)="removeResearchStageResource(i, j)"
+                         class="material-icons app-text-large app-icon click-able">clear</i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Add button -->
+      <span class="error angular-with-newlines app-text-small" *ngIf="progress.failure">{{progress.message}}</span>
+      <span class="success app-text-small" *ngIf="progress.success">{{progress.message}}</span>
+
+      <br>
+      <hr>
+      <br>
+      <div class="text-center">
+        <button class="btn btn-primary" (click)="add()"
+                [disabled]="progress.loading">ADD
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Research Stage Add -->
+  <bs-modal #modalResearchStageAdd>
+    <bs-modal-header [showDismiss]="true">
+      <span class="app-text-primary app-text-large">Add Research Stage</span>
+    </bs-modal-header>
+    <bs-modal-body>
+      <research-stage-add (onAdded)="onResearchStageAdded($event)"></research-stage-add>
+    </bs-modal-body>
+  </bs-modal>
+
+  <!-- Research Type Check Mark Add -->
+  <bs-modal #modalResearchTypeCheckMarkAdd>
+    <bs-modal-header [showDismiss]="true">
+      <span class="app-text-primary app-text-large">Add Research Type Check Mark</span>
+    </bs-modal-header>
+    <bs-modal-body>
+      <research-type-check-mark-add (onAdded)="onResearchTypeCheckMarkAdded($event)"></research-type-check-mark-add>
+    </bs-modal-body>
+  </bs-modal>
+
+  <!-- Research Stage Check Mark Add -->
+  <bs-modal #modalResearchStageCheckMarkAdd>
+    <bs-modal-header [showDismiss]="true">
+      <span class="app-text-primary app-text-large">Add Research Stage Check Mark</span>
+    </bs-modal-header>
+    <bs-modal-body>
+      <research-stage-check-mark-add (onAdded)="onResearchStageCheckMarkAdded($event)"></research-stage-check-mark-add>
+    </bs-modal-body>
+  </bs-modal>
+
+  <!-- Research Stage Reminder Add -->
+  <bs-modal #modalResearchStageReminderAdd>
+    <bs-modal-header [showDismiss]="true">
+      <span class="app-text-primary app-text-large">Add Research Stage Reminder</span>
+    </bs-modal-header>
+    <bs-modal-body>
+      <research-stage-reminder-add (onAdded)="onResearchStageReminderAdded($event)"></research-stage-reminder-add>
+    </bs-modal-body>
+  </bs-modal>
+
+  <!-- Research Stage Upload Add -->
+  <bs-modal #modalResearchStageUploadAdd>
+    <bs-modal-header [showDismiss]="true">
+      <span class="app-text-primary app-text-large">Add Research Stage Upload</span>
+    </bs-modal-header>
+    <bs-modal-body>
+      <research-stage-upload-add (onAdded)="onResearchStageUploadAdded($event)"></research-stage-upload-add>
+    </bs-modal-body>
+  </bs-modal>
+
+  <!-- Research Stage Resource Add -->
+  <bs-modal #modalResearchStageResourceAdd>
+    <bs-modal-header [showDismiss]="true">
+      <span class="app-text-primary app-text-large">Add Research Stage Resource</span>
+    </bs-modal-header>
+    <bs-modal-body>
+      <research-stage-resource-add (onAdded)="onResearchStageResourceAdded($event)"></research-stage-resource-add>
+    </bs-modal-body>
+  </bs-modal>
+</div>

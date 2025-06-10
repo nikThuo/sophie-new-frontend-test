@@ -1,0 +1,22 @@
+<div class="app-container">
+
+  <div class="app-card">
+    <span class="app-text-primary app-text-large">Access your Sophie account</span>
+    <br>
+    <span class="app-icon-small app-text-secondary">Strathmore University</span>
+    <br>
+    <br>
+    <div class="text-center">
+      <br>
+      <span *ngIf="progress.loading" class="app-text-medium app-text-secondary">{{progress.message}}</span>
+      <span *ngIf="progress.failure" class="app-text-medium app-text-alert">{{progress.message}}</span>
+      <span *ngIf="progress.success" class="app-text-medium app-text-success">{{progress.message}}</span>
+      <br>
+      <br>
+      <div *ngIf="progress.failure">
+        <button (click)="loginStrathmore()" class="btn btn-primary">Retry</button>&nbsp;&nbsp;&nbsp;
+        <button (click)="cancel()" class="btn btn-standard">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

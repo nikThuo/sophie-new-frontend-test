@@ -1,0 +1,270 @@
+<div>
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="get()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div class="app-content" *ngIf="progress.success">
+    <div class="row">
+      <div class="col-md-offset-2 col-md-8">
+        <div class="app-card">
+          <span class="app-text-large app-text-primary">{{result.title}}</span><br>
+          <span class="app-text-medium app-text-secondary">{{result.description}}</span><br>
+          <span class="app-text-secondary app-text-small text-uppercase">Research Type</span><br>
+          <hr>
+
+          <!-- Research type check mark -->
+          <div class="app-section" *ngIf="result.researchTypeCheckMarks.length > 0">
+            <span class="app-text-action app-text-small text-uppercase">Research type check marks</span>
+            <hr>
+            <div class="row">
+              <div class="col-xs-1">
+                <span class="app-text-small app-text-title">Id</span>
+              </div>
+              <div class="col-xs-4">
+                <span class="app-text-small app-text-title">Title</span>
+              </div>
+              <div class="col-xs-5">
+                <span class="app-text-small app-text-title">Description</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">Has input</span>
+              </div>
+            </div>
+            <div *ngFor="let researchTypeCheckMark of result.researchTypeCheckMarks">
+              <hr>
+              <div class="row">
+                <div class="col-xs-1">
+                  <span *ngIf="researchTypeCheckMark.id" class="app-text-small app-text-primary">{{researchTypeCheckMark.id}}</span>
+                </div>
+                <div class="col-xs-4">
+                  <span *ngIf="researchTypeCheckMark.checkmark.title" class="app-text-small app-text-primary">{{researchTypeCheckMark.checkmark.title}}</span>
+                </div>
+                <div class="col-xs-5">
+                  <span *ngIf="researchTypeCheckMark.checkmark.description" class="app-text-small app-text-primary">{{researchTypeCheckMark.checkmark.description}}</span>
+                </div>
+                <div class="col-xs-2">
+                  <span *ngIf="researchTypeCheckMark.checkmark.hasInput" class="app-text-small app-text-primary">{{researchTypeCheckMark.checkmark.hasInput}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Research stage -->
+          <div class="app-section" *ngIf="result.researchStages.length > 0">
+            <span class="app-text-action app-text-small text-uppercase">Research stages</span>
+            <hr>
+            <div class="row">
+              <div class="col-xs-1">
+                <span class="app-text-small app-text-title">Id</span>
+              </div>
+              <div class="col-xs-4">
+                <span class="app-text-small app-text-title">Title</span>
+              </div>
+              <div class="col-xs-5">
+                <span class="app-text-small app-text-title">Description</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">Time Limit</span>
+              </div>
+            </div>
+            <div *ngFor="let researchStage of result.researchStages">
+              <hr>
+              <div class="row">
+                <div class="col-xs-1">
+                  <span *ngIf="researchStage.id" class="app-text-small app-text-primary">{{researchStage.id}}</span>
+                </div>
+                <div class="col-xs-4">
+                  <span *ngIf="researchStage.title"
+                        class="app-text-small app-text-primary">{{researchStage.title}}</span>
+                </div>
+                <div class="col-xs-5">
+                  <span *ngIf="researchStage.description" class="app-text-small app-text-primary">{{researchStage.description}}</span>
+                </div>
+                <div class="col-xs-2">
+                  <span *ngIf="researchStage.timeLimit" class="app-text-small app-text-primary">{{researchStage.timeLimit  / 2592000}} months</span>
+                </div>
+              </div>
+
+              <!-- Research stage Upload -->
+              <div class="app-section" *ngIf="researchStage.researchStageUploads.length > 0">
+                <div class="row">
+                  <div class="col-md-offset-1 col-md-11">
+                    <hr>
+                    <span class="app-text-title app-text-small text-uppercase">Research stage uploads</span>
+                    <hr>
+                    <div class="row">
+                      <div class="col-xs-1">
+                        <span class="app-text-small app-text-title">Id</span>
+                      </div>
+                      <div class="col-xs-3">
+                        <span class="app-text-small app-text-title">Title</span>
+                      </div>
+                      <div class="col-xs-2">
+                        <span class="app-text-small app-text-title">Type</span>
+                      </div>
+                      <div class="col-xs-3">
+                        <span class="app-text-small app-text-title">Description</span>
+                      </div>
+                      <div class="col-xs-3">
+                        <span class="app-text-small app-text-title">Approval Required</span>
+                      </div>
+                    </div>
+                    <div *ngFor="let researchStageUpload of researchStage.researchStageUploads">
+                      <hr>
+                      <div class="row">
+                        <div class="col-xs-1">
+                          <span *ngIf="researchStageUpload.id" class="app-text-small app-text-secondary">{{researchStageUpload.id}}</span>
+                        </div>
+                        <div class="col-xs-3">
+                          <span *ngIf="researchStageUpload.title" class="app-text-small app-text-secondary">{{researchStageUpload.title}}</span>
+                        </div>
+                        <div class="col-xs-2">
+                          <span *ngIf="researchStageUpload.type" class="app-text-small app-text-secondary">{{researchStageUpload.type}}</span>
+                        </div>
+                        <div class="col-xs-3">
+                          <span *ngIf="researchStageUpload.description" class="app-text-small app-text-secondary">{{researchStageUpload.description}}</span>
+                        </div>
+                        <div class="col-xs-3">
+                          <span *ngIf="researchStageUpload.approvalRequired" class="app-text-small app-text-secondary">{{researchStageUpload.approvalRequired}}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Research stage check mark -->
+              <div class="app-section" *ngIf="researchStage.researchStageCheckMarks.length > 0">
+                <div class="row">
+                  <div class="col-md-offset-1 col-md-11">
+                    <hr>
+                    <span class="app-text-title app-text-small text-uppercase">Research stage check marks</span>
+                    <hr>
+                    <div class="row">
+                      <div class="col-xs-1">
+                        <span class="app-text-small app-text-title">Id</span>
+                      </div>
+                      <div class="col-xs-4">
+                        <span class="app-text-small app-text-title">Title</span>
+                      </div>
+                      <div class="col-xs-5">
+                        <span class="app-text-small app-text-title">Description</span>
+                      </div>
+                      <div class="col-xs-2">
+                        <span class="app-text-small app-text-title">Has input</span>
+                      </div>
+                    </div>
+                    <div *ngFor="let researchStageCheckMark of researchStage.researchStageCheckMarks">
+                      <hr>
+                      <div class="row">
+                        <div class="col-xs-1">
+                          <span *ngIf="researchStageCheckMark.id" class="app-text-small app-text-secondary">{{researchStageCheckMark.id}}</span>
+                        </div>
+                        <div class="col-xs-4">
+                          <span *ngIf="researchStageCheckMark.checkmark.title"
+                                class="app-text-small app-text-secondary">{{researchStageCheckMark.checkmark.title}}</span>
+                        </div>
+                        <div class="col-xs-5">
+                          <span *ngIf="researchStageCheckMark.checkmark.description"
+                                class="app-text-small app-text-secondary">{{researchStageCheckMark.checkmark.description}}</span>
+                        </div>
+                        <div class="col-xs-2">
+                          <span *ngIf="researchStageCheckMark.checkmark.hasInput"
+                                class="app-text-small app-text-secondary">{{researchStageCheckMark.checkmark.hasInput}}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Research stage Reminder -->
+              <div class="app-section" *ngIf="researchStage.researchStageReminders.length > 0">
+                <div class="row">
+                  <div class="col-md-offset-1 col-md-11">
+                    <hr>
+                    <span class="app-text-title app-text-small text-uppercase">Research stage reminders</span>
+                    <hr>
+                    <div class="row">
+                      <div class="col-xs-1">
+                        <span class="app-text-small app-text-title">Id</span>
+                      </div>
+                      <div class="col-xs-5">
+                        <span class="app-text-small app-text-title">Time After Stage Start</span>
+                      </div>
+                      <div class="col-xs-6">
+                        <span class="app-text-small app-text-title">message</span>
+                      </div>
+                    </div>
+                    <div *ngFor="let researchStageReminder of researchStage.researchStageReminders">
+                      <hr>
+                      <div class="row">
+                        <div class="col-xs-1">
+                          <span *ngIf="researchStageReminder.id" class="app-text-small app-text-secondary">{{researchStageReminder.id}}</span>
+                        </div>
+                        <div class="col-xs-5">
+                          <span *ngIf="researchStageReminder.timeAfterStageStart"
+                                class="app-text-small app-text-secondary">{{researchStageReminder.timeAfterStageStart / 2592000}} months</span>
+                        </div>
+                        <div class="col-xs-6">
+                          <span *ngIf="researchStageReminder.message" class="app-text-small app-text-secondary">{{researchStageReminder.message}}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Research stage Resource -->
+              <div class="app-section" *ngIf="researchStage.researchStageResources.length > 0">
+                <div class="row">
+                  <div class="col-md-offset-1 col-md-11">
+                    <hr>
+                    <span class="app-text-title app-text-small text-uppercase">Research stage resources</span>
+                    <hr>
+                    <div class="row">
+                      <div class="col-xs-1">
+                        <span class="app-text-small app-text-title">Id</span>
+                      </div>
+                      <div class="col-xs-5">
+                        <span class="app-text-small app-text-title">Title</span>
+                      </div>
+                      <div class="col-xs-6">
+                        <span class="app-text-small app-text-title">Link</span>
+                      </div>
+                    </div>
+                    <div *ngFor="let researchStageResource of researchStage.researchStageResources">
+                      <hr>
+                      <div class="row">
+                        <div class="col-xs-1">
+                          <span *ngIf="researchStageResource.id" class="app-text-small app-text-secondary">{{researchStageResource.id}}</span>
+                        </div>
+                        <div class="col-xs-5">
+                          <span *ngIf="researchStageResource.resource.title" class="app-text-small app-text-secondary">{{researchStageResource.resource.title}}</span>
+                        </div>
+                        <div class="col-xs-6">
+                          <a *ngIf="researchStageResource.resource.link" class="app-text-small"
+                             href="{{researchStageResource.resource.link}}" target="_blank">{{researchStageResource.resource.link}}</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

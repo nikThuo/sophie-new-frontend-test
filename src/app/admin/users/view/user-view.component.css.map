@@ -1,0 +1,7 @@
+{
+"version": 3,
+"mappings": "AAAA,YAAY;EACV,UAAU,EAAE,KAAK;EACjB,UAAU,EAAE,KAAK;EAEjB,UAAU,EAAE,IAAI;EAChB,UAAU,EAAE,MAAM",
+"sources": ["user-view.component.scss"],
+"names": [],
+"file": "user-view.component.css"
+}

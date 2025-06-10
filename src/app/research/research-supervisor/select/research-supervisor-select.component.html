@@ -1,0 +1,61 @@
+<div class="app-text-small app-text-secondary">
+
+  <!-- Search -->
+  <div *ngIf="selected == null" class="dropdown" [ngClass]="{'open': results.length > 0}">
+    <input class="full-width" placeholder="Name" class="form-control" aria-label="name"
+           [formControl]="userSelectorCtl">
+
+    <div class="dropdown-menu full-width">
+      <!-- Loading results -->
+      <div *ngIf="results.length > 0">
+        <div *ngFor="let result of results; let last=last; let index=index;">
+          <!-- Result -->
+          <div class="click-able" (click)="selectedUser(result)">
+            <div class="row">
+
+              <!-- Avatar -->
+              <div class="col-xs-2" >
+                <img *ngIf="!result.linkNormal" class="app-icon-avatar app-icon-medium app-view"
+                     src="../../../../images/default_avatar.png">
+                <img *ngIf="result.linkNormal" class="app-icon-avatar app-icon-medium app-view" [src]="result.linkNormal">
+              </div>
+
+              <!-- Name -->
+              <div class="col-xs-10" >
+                <span *ngIf="result.firstName" class="app-text-primary app-text-medium">{{result.firstName}}</span>
+                <span *ngIf="result.lastName" class="app-text-primary app-text-medium">{{result.lastName}}</span>
+                <br>
+                <span *ngIf="result.username" class="app-text-secondary app-text-small">{{result.username}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Selected -->
+  <div *ngIf="selected != null">
+    <!-- Avatar -->
+    <div class="col-xs-2" >
+      <img *ngIf="!selected.linkNormal" class="app-icon-avatar app-icon-medium app-view"
+           src="../../../../images/default_avatar.png">
+      <img *ngIf="selected.linkNormal" class="app-icon-avatar app-icon-medium app-view" [src]="selected.linkNormal">
+    </div>
+
+    <!-- Name -->
+    <div class="col-xs-8" >
+      <span *ngIf="selected.firstName" class="app-text-primary app-text-medium">{{selected.firstName}}</span>
+      <span *ngIf="selected.lastName" class="app-text-primary app-text-medium">{{selected.lastName}}</span>
+      <br>
+      <span *ngIf="selected.username" class="app-text-secondary app-text-small">{{selected.username}}</span>
+    </div>
+
+    <!-- Remove -->
+    <div class="text-right" >
+      <i (click)="deselect()" class="material-icons app-text-large app-text-action click-able">close</i>
+      <br>
+    </div>
+  </div>
+</div>

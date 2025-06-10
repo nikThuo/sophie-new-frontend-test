@@ -1,0 +1,13 @@
+<div *ngIf="record != null" class="app-content app-text-small app-text-secondary">
+  <p class="app-text-medium app-text-secondary">
+    Are you sure you want to remove <b>'{{record.user.email.email}}'</b>?
+  </p>
+  <br>
+  <span *ngIf="progress.failure" class="error app-text-medium">{{progress.message}}</span>
+  <br>
+  <div class="text-right">
+    <button class="btn btn-danger" (click)="deleteRecord()"
+            [disabled]="progress.loading">REMOVE
+    </button>
+  </div>
+</div>

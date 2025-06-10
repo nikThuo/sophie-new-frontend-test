@@ -1,0 +1,32 @@
+.options {
+  text-align: right; }
+  .options .option {
+    margin-left: 10px; }
+
+input[type="file"] {
+  display: none; }
+
+.custom-file-upload {
+  display: inline-block;
+  padding: 4px 4px;
+  cursor: pointer; }
+
+.upload-progress {
+  color: #4CAF50; }
+
+.upload-status {
+  margin: 5px 0; }
+
+.file-info {
+  margin: 10px 0; }
+
+.error-content {
+  margin: 5px 0; }
+
+.status-action {
+  margin: 5px 0;
+  text-align: center; }
+  .status-action .btn {
+    margin: 5px; }
+
+/*# sourceMappingURL=research-upload.component.css.map */

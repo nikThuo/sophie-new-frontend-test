@@ -1,0 +1,82 @@
+<div>
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="get()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div [hidden]="!progress.success">
+
+    <!-- Normal view -->
+    <div [hidden]="editingAvatar">
+      <div class="row">
+        <div class="col-xs-2">
+          <div class="text-center">
+            <img class="app-icon-avatar app-icon-large" *ngIf="result.avatar && result.avatar.linkNormal"
+                 [src]="result.avatar.linkNormal">
+            <img class="app-icon-avatar app-icon-large" *ngIf="!result.avatar || !result.avatar.linkNormal"
+                 src="../../../../images/default_avatar.png">
+            <div>
+              <span (click)="showUpdateAvatar()" class="click-able app-text-action app-text-small">Edit</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-10">
+          <span class="app-text-primary app-text-medium" *ngIf="result.firstName">{{result.firstName}}</span>
+          <span class="app-text-primary app-text-medium" *ngIf="result.lastName">{{result.lastName}}</span>
+          <br>
+          <span class="app-text-secondary app-text-small" *ngIf="result.email">{{result.email.email}}</span>
+        </div>
+      </div>
+      <div class="app-section">
+        <div class="app-tabs">
+          <ul>
+            <li class="tab"><a (click)="showTab('basic')" [ngClass]="{'active': tab == 'basic'}">Basic</a></li>
+            <li class="tab" *ngIf="result.student"><a (click)="showTab('student')"
+                                                      [ngClass]="{'active': tab == 'student'}">Student</a></li>
+            <li class="tab" *ngIf="result.supervisor"><a (click)="showTab('supervisor')"
+                                                         [ngClass]="{'active': tab == 'supervisor'}">Supervisor</a></li>
+            <li class="tab" *ngIf="result.student"><a (click)="showTab('research')"
+                                                                           [ngClass]="{'active': tab == 'research'}">Research</a>
+            </li>
+            <li *ngIf="user && user.role == 'super_admin'" class="tab"><a (click)="showTab('activity')" [ngClass]="{'active': tab == 'activity'}">Activity</a></li>
+          </ul>
+        </div>
+        <div class="tab-content">
+          <div [hidden]="tab != 'basic'">
+            <basic-update [record]="result" (onUpdated)="onUpdated($event)"></basic-update>
+          </div>
+          <div [hidden]="tab != 'student'">
+            <student-update *ngIf="result.student" [record]="result.student"></student-update>
+          </div>
+          <div [hidden]="tab != 'supervisor'">
+            <supervisor-update *ngIf="result.supervisor" [record]="result.supervisor"></supervisor-update>
+          </div>
+          <div *ngIf="user && user.role == 'super_admin'" [hidden]="tab != 'activity'">
+            <user-audit-log #userAuditLog [userId]="userId"></user-audit-log>
+          </div>
+          <div [hidden]="tab != 'research'">
+            <research-user-list #researchUserList (onCloseRequested)="onCloseProfileRequested($event)">
+            </research-user-list>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit avatar -->
+    <div *ngIf="result.avatar != null" [hidden]="!editingAvatar">
+      <update-avatar [avatarId]="result.avatar.id" (onAvatarUpdated)="onAvatarUpdated($event)"
+                     (onAvatarUpdateCanceled)="onAvatarUpdateCanceled($event)"></update-avatar>
+    </div>
+  </div>
+</div>
+
+

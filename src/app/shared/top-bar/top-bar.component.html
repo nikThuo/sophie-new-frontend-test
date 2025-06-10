@@ -1,0 +1,71 @@
+<div class="top-bar">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-xs-3" style="vertical-align: middle; padding-top: 5px">
+        <img class="app-logo" src="../../../images/strathmore_logo.png">
+      </div>
+      <div class="col-xs-6" style="vertical-align: middle; padding-top: 5px">
+        <div *ngIf="isLoggedIn" class="top-bar-items text-center">
+          <a routerLink="/research" routerLinkActive="active-menu">
+            <svg-icon [src]="'../../../images/ic_research_menu.svg'" class="menu-icon app-icon-light"></svg-icon>
+            Research
+          </a>
+          <a routerLink="/academic-units" routerLinkActive="active-menu">
+            <svg-icon [src]="'../../../images/ic_academic_unit.svg'" class="menu-icon app-icon-light"></svg-icon>
+            Academic units
+          </a>
+          <a routerLink="/degrees" routerLinkActive="active-menu">
+            <svg-icon [src]="'../../../images/ic_degree.svg'" class="menu-icon app-icon-light"></svg-icon>
+            Degrees
+          </a>
+          <a *ngIf="user != null && user.role == 'super_admin'" routerLink="/admin" routerLinkActive="active-menu">
+            <svg-icon [src]="'../../../images/ic_admin.svg'" class="menu-icon app-icon-light"></svg-icon>
+            Admin
+          </a>
+          <a *ngIf="user != null && (user.role == 'admin' || user.role == 'super_admin')" routerLink="/reports/overview" routerLinkActive="active-menu">
+            <svg-icon [src]="'../../../images/ic_report.svg'" class="menu-icon app-icon-light"></svg-icon>
+            Reports</a>
+
+        </div>
+      </div>
+
+      <div class="col-xs-3">
+        <ul *ngIf="isLoggedIn" class="top-bar-items text-right pull-right">
+
+          <!-- Notifications -->
+          <li class="profile-item">
+            <notifications></notifications>
+          </li>
+
+          <!-- Profile -->
+          <li class="profile-item">
+            <div class="dropdown">
+
+              <!-- Avatar -->
+              <img data-toggle="dropdown" *ngIf="user.avatar.linkNormal"
+                   class="app-icon-medium app-icon-avatar click-able dropdown-toggle" [src]="user.avatar.linkNormal"/>
+              <img data-toggle="dropdown" *ngIf="!user.avatar.linkNormal"
+                   class="app-icon-medium app-icon-avatar avatar click-able dropdown-toggle"
+                   src="../../../images/default_avatar.png"/>
+
+              <ul class="dropdown-menu app-popup pull-right" aria-labelledby="dropdownMenu1">
+                <li><a (click)="showProfile()">Profile</a></li>
+                <li role="separator" class="divider"></li>
+                <li><a (click)="logout()">Logout</a></li>
+              </ul>
+            </div>
+
+            <!-- Profile -->
+            <bs-modal #modalProfile>
+              <bs-modal-header [showDismiss]="true">
+              </bs-modal-header>
+              <bs-modal-body>
+                <user-view [id]="user.id" #userView (onCloseRequested)="onCloseProfileRequested($event)"></user-view>
+              </bs-modal-body>
+            </bs-modal>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

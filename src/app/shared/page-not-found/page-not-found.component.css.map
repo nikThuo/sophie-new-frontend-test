@@ -1,0 +1,7 @@
+{
+"version": 3,
+"mappings": "AAAA,eAAe;EACb,KAAK,EAAE,KAAK;EACZ,MAAM,EAAE,SAAS;;AAGnB,oBAAoB;EAClB,KAAK,EAAE,IAAI;EACX,MAAM,EAAE,IAAI",
+"sources": ["page-not-found.component.scss"],
+"names": [],
+"file": "page-not-found.component.css"
+}

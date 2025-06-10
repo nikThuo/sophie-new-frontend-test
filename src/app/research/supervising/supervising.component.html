@@ -1,0 +1,49 @@
+<div>
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="list()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div class="app-content" *ngIf="progress.success">
+    <!-- Empty Results -->
+    <div *ngIf="results.length <= 0" class="app-section text-center">
+      <img class="app-icon-large" src="../../../images/ic_research.svg">
+      <br>
+      <br>
+      <p>No research to display</p>
+    </div>
+
+    <!-- Display results -->
+    <div *ngIf="results.length > 0" class="app-section">
+      <div class="row">
+        <div class="col-md-3" *ngFor="let result of results">
+          <a routerLink="/research/{{result.id}}">
+            <div class="app-card">
+              <div class="row">
+                <div class="col-xs-12">
+                  <div class="card-content">
+                    <span class="app-text-medium app-text-primary">{{result.title}}</span>
+                    <br>
+                    <span class="app-text-small app-text-secondary">{{result.description}}</span>
+                  </div>
+                  <div class="text-right app-text-small app-text-primary">
+                    <span>{{result.progress}}%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

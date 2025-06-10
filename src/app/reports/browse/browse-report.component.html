@@ -1,0 +1,75 @@
+<div>
+  <!-- Show results -->
+  <div class="app-content" >
+    <div class="row">
+      <div class="col-md-offset-1 col-md-10">
+        <div class="app-card">
+          <!-- Report filters -->
+          <report-filter (onFiltersUpdated)="onReportFiltersUpdates($event)" [reportType]="'browse'"></report-filter>
+          <br>
+
+          <!-- Progress management -->
+          <div *ngIf="!progress.success" class="text-center app-content">
+
+            <!--Loading-->
+            <spinner [isVisible]="progress.loading"></spinner>
+
+            <!--Error-->
+            <div *ngIf="progress.failure">
+              <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+              <button class="btn btn-error" (click)="load()">RETRY</button>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div *ngIf="progress.success">
+            <div class="text-right">
+              <button (click)="service.printElem('report-browse')" class="btn btn-standard">Print</button>
+            </div>
+
+            <div id="report-browse">
+              <span class="app-text-large app-text-primary">Research</span>
+              <div>
+                <div class="row">
+                  <div class="col-xs-1">
+                    <span class="app-text-small app-text-title">Id</span>
+                  </div>
+                  <div class="col-xs-6">
+                    <span class="app-text-small app-text-title">Title</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span class="app-text-small app-text-title">Progress</span>
+                  </div>
+                  <div class="col-xs-3">
+                    <span class="app-text-small app-text-title">dateCreated</span>
+                  </div>
+                </div>
+
+                <div *ngFor="let result of results">
+                  <hr>
+                  <a routerLink="/research/{{result.id}}">
+                    <div class="row">
+                      <div class="col-xs-1">
+                        <span class="app-text-small app-text-secondary">{{result.id}}</span>
+                      </div>
+                      <div class="col-xs-6">
+                        <span class="app-text-small app-text-secondary">{{result.title}}</span>
+                      </div>
+                      <div class="col-xs-2">
+                        <span class="app-text-small app-text-secondary">{{result.progress}}%</span>
+                      </div>
+                      <div class="col-xs-3">
+                      <span
+                        class="app-text-small app-text-secondary">{{(result.dateCreated * 1000) | date:'short'}}</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

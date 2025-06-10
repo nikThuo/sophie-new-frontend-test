@@ -1,0 +1,28 @@
+<div class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+    <!-- Title -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">Title</label>
+      <input class="form-control" formControlName="title">
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">Description</label>
+      <textarea class="form-control" formControlName="description" rows="2"></textarea>
+    </div>
+
+    <!-- Time limit -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">Time Limit(Months)</label>
+      <input type="number" class="form-control" formControlName="timeLimit">
+    </div>
+  </form>
+  <br>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="add()"
+            [disabled]="form.invalid">ADD
+    </button>
+  </div>
+</div>

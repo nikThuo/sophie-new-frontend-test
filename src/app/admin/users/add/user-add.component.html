@@ -1,0 +1,51 @@
+<div class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+    <!-- Email -->
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" class="form-control" id="email" formControlName="email">
+      <div class="alert" *ngIf="form.get('email').invalid">Please enter a valid email address</div>
+    </div>
+
+    <!-- Is Student -->
+    <div class="checkbox">
+      <label>
+        <input formControlName="isStudent" type="checkbox"> Student
+      </label>
+    </div>
+
+
+    <!-- Is Supervisor -->
+    <div class="checkbox">
+      <label>
+        <input formControlName="isSupervisor" type="checkbox"> Supervisor
+      </label>
+    </div>
+
+    <!-- Role -->
+    <div class="form-group">
+      <label class="center-block"> Role:
+        <select class="form-control" formControlName="role">
+          <option *ngFor="let role of roles" [value]="role.value">{{role.name}}</option>
+        </select>
+      </label>
+    </div>
+  </form>
+  <br>
+  <hr>
+  <!-- Add another record -->
+  <div class="checkbox">
+    <label>
+      <input [(ngModel)]="addMore" type="checkbox"> Add another record
+    </label>
+  </div>
+  <br>
+  <span class="alert" *ngIf="progress.failure">{{progress.message}}</span>
+  <span class="success" *ngIf="progress.success">{{progress.message}}</span>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="add()"
+            [disabled]="form.invalid || progress.loading">ADD
+    </button>
+  </div>
+</div>

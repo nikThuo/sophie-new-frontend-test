@@ -1,0 +1,64 @@
+<div>
+  <!-- Progress management -->
+  <div *ngIf="!progressList.success" class="app-content text-center">
+
+    <!--Loading-->
+    <spinner [isVisible]="progressList.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progressList.failure">
+      <div class="angular-with-newlines" *ngIf="progressList.message">{{progressList.message}}</div>
+      <button class="btn btn-error" (click)="list()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div *ngIf="progressList.success">
+    <div id="commentList" class="comments">
+      <div *ngFor="let uploadComment of uploadComments; let index=index">
+        <div class="row">
+          <div class="col-xs-2">
+            <img class="app-icon-avatar app-icon-large"
+                 *ngIf="uploadComment.user.avatar && uploadComment.user.avatar.linkNormal"
+                 [src]="uploadComment.user.avatar.linkNormal">
+            <img class="app-icon-avatar app-icon-large"
+                 *ngIf="!uploadComment.user.avatar || !uploadComment.user.avatar.linkNormal"
+                 src="../../../images/default_avatar.png">
+          </div>
+          <div class="col-xs-10">
+            <div class="text-left">
+              <span class="app-text-primary app-text-medium" *ngIf="uploadComment.user.firstName">{{uploadComment.user.firstName}}</span>
+              <span class="app-text-primary app-text-medium" *ngIf="uploadComment.user.lastName">{{uploadComment.user.lastName}}</span>
+              <br>
+              <span class="app-text-secondary app-text-medium"
+                    *ngIf="uploadComment.content">{{uploadComment.content}}</span>
+            </div>
+            <div class="text-right">
+              <span
+                class="app-text-secondary app-text-small">{{(uploadComment.dateCreated * 1000) | date:'short'}}</span>
+              <span *ngIf="deleteUploadCommentId != uploadComment.id" (click)="deleteUploadComment(uploadComment, index)" class="app-text-small app-text-primary click-able text-uppercase delete-icon">delete</span>
+              <span *ngIf="deleteUploadCommentId == uploadComment.id"  class="app-text-small app-text-title text-uppercase delete-icon">deleting...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload comment -->
+    <div class="comment-input">
+      <form [formGroup]="form" class="full-width">
+        <div class="form-group full-width">
+          <textarea style="min-width: 100%" class="form-control full-width" formControlName="content"
+                    rows="3"></textarea>
+        </div>
+      </form>
+      <span class="alert" *ngIf="progressAdd.failure">{{progressAdd.message}}</span>
+      <span class="alert" *ngIf="progressDelete.failure">{{progressDelete.message}}</span>
+      <div class="text-right">
+        <button class="btn btn-primary" (click)="add()"
+                [disabled]="form.invalid || progressAdd.loading">SUBMIT
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

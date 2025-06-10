@@ -1,0 +1,50 @@
+<!-- Notification trigger --->
+<div id="notification-trigger-1" (click)="toggleShowNotifications()" class="button">
+  <img id="notification-trigger-2" class="notification-icon click-able" src="../../../images/ic_notification.png">
+  <span id="notification-trigger-3" *ngIf="unReadCount > 0" class="button__badge app-text-small">&nbsp;{{unReadCount}} &nbsp;</span>
+</div>
+
+<!-- notifications-->
+<div id="notifications" *ngIf="showNotifications" class="notifications">
+  <div class="text-center">
+    <br>
+    <span class="app-text-medium app-text-title">Notifications</span>
+  </div>
+
+  <!-- Loading failure-->
+  <div *ngIf="!progress.success" class="app-content text-center">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines app-text-secondary" *ngIf="progress.message">{{progress.message}}</div>
+      <button id="button-retry" class="btn btn-error" (click)="list()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- No results -->
+  <div class="text-center app-content" *ngIf="progress.success && results.length <= 0">
+    <br>
+    <br>
+    <svg-icon class="app-icon-dark app-icon-medium" [src]="'../../../images/ic_notification.svg'"></svg-icon>
+    <br>
+    <span class="app-text-secondary app-text-small">No notifications to display</span>
+  </div>
+
+  <!-- No results -->
+  <div class="app-section text-left" *ngIf="progress.success && results.length > 0">
+    <div *ngFor="let result of results;">
+      <div class="app-card click-able ">
+        <span class="app-text-medium app-text-primary">{{result.title}}</span>
+        <br>
+        <span class="app-text-secondary app-text-small">{{(result.dateCreated * 1000) | date:'short'}}</span>
+        <br>
+        <div class="app-text-secondary">
+          <my-ng-include [htmlData]="result.content"></my-ng-include>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

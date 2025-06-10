@@ -1,0 +1,105 @@
+@import "settings";
+
+//Text colors
+.app-text-primary { color: $colorTextPrimary; }
+.app-text-secondary { color: $colorTextSecondary; }
+.app-text-title { color: $colorPrimary; }
+.app-text-action { color: $colorAction; }
+.app-text-success { color: $colorSuccess; }
+.app-text-alert { color: $colorAlert; }
+
+//Text sizes
+.app-text-small { font-size: $textSmall};
+.app-text-medium { font-size: $textMedium};
+.app-text-large { font-size: $textLarge};
+.app-text-very-large { font-size: $textVeryLarge};
+
+//Icon colors
+.app-icon { fill: $colorIcon !important; }
+.app-icon-dark { fill: $colorIconDark !important; }
+.app-icon-light { fill: $colorIconLight !important;}
+
+//Icon sizes
+.app-icon-small { width: $iconSmall; height: $iconSmall};
+.app-icon-medium { width: $iconMedium; height: $iconMedium};
+.app-icon-large { width: $iconLarge; height: $iconLarge};
+.app-icon-avatar { border-radius: 50%};
+
+//Others
+.app-view {
+  margin: $viewPadding;
+}
+
+.app-bg {
+  background: $colorBg;
+}
+
+.app-content{
+  padding: $contentPadding;
+}
+
+.app-section{
+  padding: $sectionMargin 0;
+}
+
+.app-container{
+  margin: 30px auto;
+  padding: $contentPadding;
+  min-height: 500px;
+  width: 500px;
+}
+
+.app-card-item{
+  min-height: 70px;
+}
+
+.card-content{
+  height: 90px;
+  overflow: hidden;
+}
+
+.app-tabs {
+
+  border-bottom: solid $colorLine 1px;
+
+  ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  li a {
+    display: block;
+    font-size: $textSmall;
+    text-align: center;
+    padding: 10px 25px;
+    color: $colorTextSecondary;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* Change the link color to #111 (black) on hover */
+  li a:hover {
+    color: $colorPrimary;
+  }
+
+  li a.active {
+    color: $colorPrimary;
+    border-bottom: solid $colorPrimary 4px;
+  }
+
+  .tab {
+    float: left;
+  }
+}
+
+.app-card{
+  background-color: white;
+  padding: $contentPadding;
+  margin: 10px;
+
+  -webkit-box-shadow: 0 8px 6px -9px #999;
+  -moz-box-shadow: 0 8px 6px -9px #999;
+  box-shadow: 0 8px 6px -9px #999;
+}

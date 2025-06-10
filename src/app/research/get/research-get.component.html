@@ -1,0 +1,172 @@
+<div>
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="get()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div *ngIf="progress.success">
+    <div class="research-top-bar">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-xs-7">
+            <!-- user info -->
+            <div class="user-info text-left">
+              <div class="row">
+                <div class="col-xs-1">
+                  <img class="app-icon-avatar app-icon-large" *ngIf="user.avatar && user.avatar.linkNormal"
+                       [src]="user.avatar.linkNormal">
+                  <img class="app-icon-avatar app-icon-large" *ngIf="!user.avatar || !user.avatar.linkNormal"
+                       src="../../../images/default_avatar.png">
+                </div>
+                <div class="col-xs-9">
+                  <span class="app-text-primary app-text-medium">{{research.title}}</span>
+                  <br>
+                  by <span class="app-text-secondary app-text-medium" *ngIf="user.firstName">{{user.firstName}}</span>
+                  <span class="app-text-secondary app-text-medium" *ngIf="user.lastName">{{user.lastName}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xs-5">
+            <!-- Next stage -->
+            <div class="next-stage text-left">
+              <div class="row">
+                <div class="col-xs-2">
+                  <div class="c100 p{{currentProgress}} small">
+                    <span>{{currentProgress}}%</span>
+                    <div class="slice">
+                      <div class="bar"></div>
+                      <div class="fill"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-xs-6">
+
+                  <!-- Next stage -->
+                  <div *ngIf="currentStageIndex < (researchStages.length - 1)">
+                    <span class="app-text-primary app-text-small">NEXT STAGE</span>
+                    <br>
+                    <span *ngIf="researchStages.length > 0 && research.currentStageId == 0" class="app-text-secondary app-text-medium">{{researchStages[currentStageIndex].title}}</span>
+                    <span *ngIf="researchStages.length > 0 && research.currentStageId != 0" class="app-text-secondary app-text-medium">{{researchStages[currentStageIndex+1].title}}</span>
+                  </div>
+
+                  <!-- Last stage -->
+                  <div *ngIf="currentStageIndex == (researchStages.length - 1)">
+                    <div *ngIf="research.progress < 100">
+                      <span class="app-text-primary app-text-small">LAST STAGE</span>
+                      <br>
+                      <span *ngIf="researchStages.length > 0" class="app-text-secondary app-text-medium">{{researchStages[currentStageIndex].title}}</span>
+                    </div>
+                    <div *ngIf="research.progress >= 100">
+                      <span class="app-text-primary app-text-small">ALL STAGES COMPLETE</span>
+                      <br>
+                      <span class="app-text-secondary app-text-medium">Well done!</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-4">
+
+                  <!-- Next stage -->
+                  <div *ngIf="currentStageIndex < (researchStages.length - 1)">
+                    <button (click)="next()" class="btn btn-primary"
+                            [disabled]="(!currentStageCompleted || nextProgress.loading)">Start
+                    </button>
+                  </div>
+
+                  <!-- Last stage -->
+                  <div *ngIf="currentStageIndex == (researchStages.length - 1)">
+                    <div *ngIf="research.progress < 100">
+                      <button (click)="next()" class="btn btn-primary"
+                              [disabled]="(!currentStageCompleted || nextProgress.loading)">Complete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Research content -->
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-xs-3">
+
+            <!-- Left pane -->
+            <div class="left-pane">
+              <div *ngFor="let leftPaneStage of leftPaneStages; let index = index;">
+                <div (click)="setCurrentStage(index)" class="left-pane-stage"
+                     [ngClass]="{'selected-stage': index == currentTabIndex, 'current-stage': (leftPaneStage.id == research.currentStageId && research.progress < 100)}">
+                  <span class="app-text-primary app-text-medium">{{leftPaneStage.title}}</span>
+                  <br>
+                  <div class="row">
+                    <div class="col-md-9">
+                      <span class="app-text-secondary app-text-small">{{leftPaneStage.time / 2592000}} months</span>
+                    </div>
+                    <div class="col-md-3">
+                      <div *ngIf="(index > 0 && ((index - 1) < currentStageIndex || research.progress >= 100)) || (index == 0 && research.currentStageId > 0)" class="text-right">
+                        <img class="done" src="../../../images/ic_done.png"/>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <hr>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-9">
+
+            <!-- Right pane -->
+            <div class="right-pane">
+
+              <!-- Overview -->
+              <div *ngIf="currentTabIndex == 0">
+                <overview [currentResearch]="research" [user]="user"
+                          (onSupervisorUpdated)="onSupervisorsUpdated($event)"
+                          (onResearchTypeCheckMarksUpdated)="onResearchTypeCheckMarksUpdated($event)"></overview>
+              </div>
+
+              <!-- Research Stage -->
+              <div *ngIf="currentTabIndex > 0 && selectedStage != null">
+                <current-stage [currentResearch]="research" [currentStage]="selectedStage" [user]="user"
+                               (onResearchStageUploadsUpdated)="onResearchStageUploadsUpdated($event)"
+                               (onResearchStageCheckMarksUpdated)="onResearchStageCheckMarksUpdated($event)"></current-stage>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error dialog -->
+  <bs-modal #modalNextError>
+    <bs-modal-header [showDismiss]="true">
+      <span class="app-text-primary app-text-large">Unable to go to next stage</span>
+    </bs-modal-header>
+    <bs-modal-body>
+      <div class="app-content">
+        <span class="app-text-medium error" *ngIf="nextProgress.failure">{{nextProgress.message}}</span>
+      </div>
+    </bs-modal-body>
+    <bs-modal-footer>
+      <div class="text-right">
+        <button class="btn btn-default" (click)="modalNextError.dismiss()">Close</button>
+      </div>
+    </bs-modal-footer>
+  </bs-modal>
+</div>

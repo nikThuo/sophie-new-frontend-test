@@ -1,0 +1,127 @@
+<div>
+
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="list()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div class="app-content" *ngIf="progress.success">
+    <div class="row">
+      <div class="col-md-offset-2 col-md-8">
+        <div class="app-card">
+          <div>
+            <span class="app-text-large app-text-primary">Users</span>
+            <div *ngIf="canEdit" class="text-right">
+              <i (click)="showUserAdd()" class="material-icons app-text-large app-text-action click-able">add</i>
+            </div>
+          </div>
+          <div>
+            <div class="row">
+              <div class="col-xs-1">
+                <span class="app-text-small app-text-title">Id</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">Role</span>
+              </div>
+              <div class="col-xs-4">
+                <span class="app-text-small app-text-title">Email</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">First Name</span>
+              </div>
+              <div class="col-xs-2">
+                <span class="app-text-small app-text-title">Last Name</span>
+              </div>
+              <div class="col-xs-1">
+              </div>
+            </div>
+
+            <div *ngFor="let user of users">
+              <hr>
+              <div class="row">
+                <div class="col-xs-1">
+                  <div class="click-able" (click)="showProfile(user.id)">
+                    <span class="app-text-small app-text-secondary">{{user.id}}</span>
+                  </div>
+                </div>
+                <div class="col-xs-2">
+                  <div class="click-able" (click)="showProfile(user.id)">
+                    <span *ngIf="user.role" class="app-text-small app-text-secondary"
+                          [ngClass]="{'green': user.role == 'super_admin', 'yellow': user.role == 'admin'}">
+                      {{user.role}}
+                    </span>
+                  </div>
+                </div>
+                <div class="col-xs-4">
+                  <div class="click-able" (click)="showProfile(user.id)">
+                    <span *ngIf="user.email" class="app-text-small app-text-secondary">{{user.email.email}}</span>
+                  </div>
+                </div>
+                <div class="col-xs-2">
+                  <div class="click-able" (click)="showProfile(user.id)">
+                    <span *ngIf="user.firstName" class="app-text-small app-text-secondary">{{user.firstName}}</span>
+                  </div>
+                </div>
+                <div class="col-xs-2">
+                  <div class="click-able" (click)="showProfile(user.id)">
+                    <span *ngIf="user.lastName" class="app-text-small app-text-secondary">{{user.lastName}}</span>
+                  </div>
+                </div>
+                <div class="col-xs-1">
+                  <div class="dropdown text-right">
+                    <div *ngIf="canEdit">
+                      <i data-toggle="dropdown" class="material-icons app-text-large app-icon click-able">more_vert</i>
+
+                      <ul class="dropdown-menu app-popup" aria-labelledby="dropdownMenu1">
+                        <li class="click-able"><a (click)="showDeleteUser(user)">Delete</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View user dialog -->
+        <bs-modal #modalProfile>
+          <bs-modal-header [showDismiss]="true">
+          </bs-modal-header>
+          <bs-modal-body>
+            <user-view [defaultTab]="'basic'" #userView
+                       (onCloseRequested)="onCloseProfileRequested($event)"></user-view>
+          </bs-modal-body>
+        </bs-modal>
+
+        <!-- Add user dialog -->
+        <bs-modal #modalAdd>
+          <bs-modal-header [showDismiss]="true">
+            <span class="app-text-primary app-text-large">Add User</span>
+          </bs-modal-header>
+          <bs-modal-body>
+            <user-add (onAdded)="onAdded($event)" (onCloseRequested)="onCloseAddRequested($event)" #userAdd></user-add>
+          </bs-modal-body>
+        </bs-modal>
+
+        <!-- Delete user dialog -->
+        <bs-modal #modalDelete>
+          <bs-modal-header [showDismiss]="true">
+            <span class="app-text-primary app-text-large">Delete User</span>
+          </bs-modal-header>
+          <bs-modal-body>
+            <user-delete (onDeleted)="onDeleted($event)" [user]="userDelete"></user-delete>
+          </bs-modal-body>
+        </bs-modal>
+      </div>
+    </div>
+  </div>
+</div>

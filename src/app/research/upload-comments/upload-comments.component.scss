@@ -1,0 +1,15 @@
+.comments{
+  max-height: 300px;
+  min-height: 300px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding: 20px 15px;
+}
+
+.comment-input{
+  margin-top: 10px;
+}
+
+.delete-icon{
+  margin-left: 10px;
+}

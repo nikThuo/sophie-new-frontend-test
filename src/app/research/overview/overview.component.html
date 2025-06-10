@@ -1,0 +1,41 @@
+<!-- Stage info -->
+<div class="app-card">
+  <div class="research-info">
+    <span class="app-text-small app-text-secondary text-uppercase">{{researchType.title}}</span>
+    <br>
+    <span class="app-text-medium app-text-primary">{{research.title}}</span>
+    <br>
+    <p class="app-text-medium app-text-secondary">{{research.description}}</p>
+  </div>
+</div>
+
+<!-- Supervisors -->
+<br>
+<span class="app-text-secondary app-text-medium">&nbsp;&nbsp; Research Supervisors</span>
+<research-supervisors #researchSupervisors [research]="research"
+                      (onSupervisorListUpdated)="onSupervisorListUpdated($event)"></research-supervisors>
+
+<!-- Research type Check Marks -->
+<div *ngIf="researchType.researchTypeCheckMarks.length > 0">
+  <span class="app-text-secondary app-text-medium">&nbsp;&nbsp; Research Check Marks</span>
+  <check-marks [researchId]="research.id" [userId]="_user.id" [checkMarks]="checkMarks"
+               (onUpdated)="onCheckMarksUpdate($event)" [enabled]="checkMarksEnabled"></check-marks>
+</div>
+
+<!-- Stages -->
+<br>
+<span class="app-text-secondary app-text-medium">&nbsp;&nbsp; Stages</span>
+<div class="row">
+  <div class="col-xs-4" *ngFor="let researchStage of researchStages;">
+    <div class="app-card">
+      <div class="card-content">
+        <span class="app-text-medium app-text-primary">{{researchStage.title}}</span>
+        <br>
+        <p class="app-text-medium app-text-secondary">{{researchStage.description}}</p>
+      </div>
+      <div class="text-right">
+        <span class="app-text-secondary app-text-small"><i>{{researchStage.timeLimit / 2592000}} months</i></span>
+      </div>
+    </div>
+  </div>
+</div>

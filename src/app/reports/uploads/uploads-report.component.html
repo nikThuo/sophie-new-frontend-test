@@ -1,0 +1,86 @@
+<div>
+  <!-- Show results -->
+  <div class="app-content">
+    <div class="row">
+      <div class="col-md-offset-1 col-md-10">
+        <div class="app-card">
+          <report-filter (onFiltersUpdated)="onReportFiltersUpdates($event)" [reportType]="'uploads'"></report-filter>
+          <br>
+
+          <!-- Progress management -->
+          <div *ngIf="!progress.success" class="text-center app-content">
+
+            <!--Loading-->
+            <spinner [isVisible]="progress.loading"></spinner>
+
+            <!--Error-->
+            <div *ngIf="progress.failure">
+              <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+              <button class="btn btn-error" (click)="load()">RETRY</button>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div *ngIf="progress.success">
+            <div class="text-right">
+              <button (click)="service.printElem('report-uploads')" class="btn btn-standard">Print</button>
+            </div>
+
+            <div id="report-uploads">
+            <span class="app-text-large app-text-primary">Uploads</span>
+            <div>
+              <div class="row">
+                <div class="col-xs-1">
+                  <span class="app-text-small app-text-title">Id</span>
+                </div>
+                <div class="col-xs-4">
+                  <span class="app-text-small app-text-title">Research Title</span>
+                </div>
+                <div class="col-xs-2">
+                  <span class="app-text-small app-text-title">Research Type</span>
+                </div>
+                <div class="col-xs-2">
+                  <span class="app-text-small app-text-title">Upload Type</span>
+                </div>
+                <div class="col-xs-2">
+                  <span class="app-text-small app-text-title">Date Updated</span>
+                </div>
+                <div class="col-xs-1">
+                </div>
+              </div>
+
+              <div *ngFor="let result of results">
+                <hr>
+                <div class="row">
+                  <div class="col-xs-1">
+                    <span class="app-text-small app-text-secondary">{{result.id}}</span>
+                  </div>
+                  <div class="col-xs-4">
+                    <span class="app-text-small app-text-secondary">{{result.title}}</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span class="app-text-small app-text-secondary">{{result.research_type_title}}</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span class="app-text-small app-text-secondary">{{result.upload_title}}</span>
+                  </div>
+                  <div class="col-xs-2">
+                    <span
+                      class="app-text-small app-text-secondary">{{(result.dateUpdated * 1000) | date:'short'}}</span>
+                  </div>
+                  <div class="col-xs-1 file-download">
+                    <div class="text-right">
+                      <i (click)="downloadFile(result.id)"
+                         class="material-icons app-text-large click-able option">file_download</i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

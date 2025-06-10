@@ -1,0 +1,19 @@
+<div class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+    <label>Supervisor</label>
+    <research-supervisor-select (onSelected)="onUserSelected($event)" (onDeSelected)="onUserDeSelected($event)"></research-supervisor-select>
+    <br>
+
+    <!-- Supervisor Id -->
+    <input type="hidden" class="form-control" formControlName="supervisorId">
+  </form>
+  <br>
+
+  <span class="alert" *ngIf="progress.failure">{{progress.message}}</span>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="add()"
+            [disabled]="form.invalid || progress.loading">ADD
+    </button>
+  </div>
+</div>

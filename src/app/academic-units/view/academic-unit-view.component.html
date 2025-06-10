@@ -1,0 +1,41 @@
+<div>
+
+  <!-- Progress management -->
+  <div *ngIf="!progress.success" class="text-center app-content">
+
+    <!--Loading-->
+    <spinner [isVisible]="progress.loading"></spinner>
+
+    <!--Error-->
+    <div *ngIf="progress.failure">
+      <div class="angular-with-newlines" *ngIf="progress.message">{{progress.message}}</div>
+      <button class="btn btn-error" (click)="get()">RETRY</button>
+    </div>
+  </div>
+
+  <!-- Show results -->
+  <div class="app-content" *ngIf="progress.success">
+    <div class="row">
+      <div class="col-md-offset-2 col-md-8">
+        <div class="app-card">
+
+          <div class="app-section">
+            <span class="app-text-large app-text-primary">{{result.title}} <span *ngIf="result.shortForm">({{result.shortForm}})</span></span>
+            <br>
+            <span class="app-text-small app-text-secondary">{{result.type}}</span> <br>
+            <span class="app-text-small app-text-secondary" *ngIf="result.email">{{result.email.email}}</span>
+          </div>
+          <div>
+            <div class="app-tabs">
+              <ul>
+                <li class="tab"><a [routerLink]="['academic-units']" routerLinkActive="active">Academic Units</a></li>
+                <li class="tab"><a [routerLink]="['heads']" routerLinkActive="active">Heads</a></li>
+              </ul>
+            </div>
+            <router-outlet></router-outlet>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

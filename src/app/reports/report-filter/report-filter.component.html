@@ -1,0 +1,122 @@
+<div class="row">
+  <div class="col-md-2">
+    <span class="app-text-small app-text-primary text-uppercase">Progress</span><br>
+    <span class="app-text-medium app-text-secondary">{{minProgress}} - {{maxProgress}}%</span>
+  </div>
+  <div class="col-md-2">
+    <span class="app-text-small app-text-primary text-uppercase">Academic Unit</span><br>
+    <span *ngIf="academicUnit == null" class="app-text-medium app-text-secondary">Any</span>
+    <span *ngIf="academicUnit != null" class="app-text-medium app-text-secondary">{{academicUnit.title}}</span>
+  </div>
+  <div class="col-md-2">
+    <span class="app-text-small app-text-primary text-uppercase">Research type</span><br>
+    <span *ngIf="researchType == null" class="app-text-medium app-text-secondary">Any</span>
+    <span *ngIf="researchType != null" class="app-text-medium app-text-secondary">{{researchType.title}}</span>
+  </div>
+  <div *ngIf="type == 'uploads'" class="col-md-2">
+    <span class="app-text-small app-text-primary text-uppercase">Research stage</span><br>
+    <span *ngIf="researchStage == null" class="app-text-medium app-text-secondary">Any</span>
+    <span *ngIf="researchStage != null" class="app-text-medium app-text-secondary">{{researchStage.title}}</span>
+  </div>
+  <div class="col-md-2">
+    <span class="app-text-small app-text-primary text-uppercase">Supervisor</span><br>
+    <span *ngIf="supervisor == null" class="app-text-medium app-text-secondary">Any</span>
+    <div *ngIf="supervisor != null">
+      <span *ngIf="supervisor.firstName" class="app-text-secondary app-text-medium">{{supervisor.firstName}}</span>
+      <span *ngIf="supervisor.lastName" class="app-text-secondary app-text-medium">{{supervisor.lastName}}</span>
+      <br>
+      <span *ngIf="supervisor.username" class="app-text-secondary app-text-small">{{supervisor.username}}</span>
+    </div>
+  </div>
+  <div class="col-md-1">
+    <div class="text-right">
+      <br>
+      <i (click)="showFilters()" class="material-icons app-text-medium app-icon click-able">mode_edit</i>
+    </div>
+  </div>
+</div>
+
+<!-- Modal filters -->
+<bs-modal #modalFilters>
+  <bs-modal-header [showDismiss]="true">
+    <span class="app-text-primary app-text-large">Report filters</span>
+  </bs-modal-header>
+  <bs-modal-body>
+    <div class="app-section">
+
+      <!-- Progress -->
+      <span class="app-text-small app-text-primary text-uppercase">Progress</span><br>
+      <div class="row">
+        <div class="col-md-6">
+          <span class="app-text-medium app-text-secondary text-uppercase">Min progress</span><br>
+          <input class="form-control" type="number" min="0" max="100" [(ngModel)]="minProgress"/>
+        </div>
+        <div class="col-md-6">
+          <span class="app-text-medium app-text-secondary text-uppercase">Max progress</span><br>
+          <input class="form-control" type="number" min="0" max="100" [(ngModel)]="maxProgress"/>
+        </div>
+      </div>
+
+      <!-- Academic unit -->
+      <br>
+      <span class="app-text-small app-text-primary text-uppercase">Academic unit</span><br>
+      <academic-unit-select #academicUnitSelect (onSelected)="onAcademicUnitSelected($event)"
+                            (onDeSelected)="onAcademicUnitDeSelected($event)"></academic-unit-select>
+
+      <!-- Research type -->
+      <br>
+
+      <div *ngIf="progressResearchType.success" class="form-group">
+        <span class="app-text-small app-text-primary text-uppercase">Research type</span><br>
+        <select (change)="loadResearchStages()" [disabled]="progressResearchType.loading" class="form-control" [(ngModel)]="researchType">
+          <option *ngFor="let researchType of researchTypes" [ngValue]="researchType">{{researchType.title}}
+          </option>
+        </select>
+      </div>
+
+      <div *ngIf="progressResearchType.failure">
+        <span class="app-text-small app-text-secondary">Unable to load research types</span>
+        <br>
+        <button class="btn btn-standard" (click)="loadResearchTypes()">Retry</button>
+      </div>
+
+      <div *ngIf="progressResearchType.loading">
+        <span class="app-text-small app-text-secondary">Loading research types...</span>
+      </div>
+
+      <!-- Research stage -->
+      <div *ngIf="type == 'uploads' && progressResearchType.success && researchType != null && researchType.id != -1">
+        <br>
+        <div *ngIf="progressResearchStage.success" class="form-group">
+          <span class="app-text-small app-text-primary text-uppercase">Research stage</span><br>
+          <select [disabled]="progressResearchStage.loading" class="form-control" [(ngModel)]="researchStage">
+            <option *ngFor="let researchStage of researchStages" [ngValue]="researchStage">{{researchStage.title}}
+            </option>
+          </select>
+        </div>
+
+        <div *ngIf="progressResearchStage.failure">
+          <span class="app-text-small app-text-secondary">Unable to load research stages</span>
+          <br>
+          <button class="btn btn-standard" (click)="loadResearchStages()">Retry</button>
+        </div>
+
+        <div *ngIf="progressResearchStage.loading">
+          <span class="app-text-small app-text-secondary">Loading research stages...</span>
+        </div>
+      </div>
+
+      <!-- Supervisor -->
+      <br>
+      <span class="app-text-small app-text-primary text-uppercase">Supervisor</span><br>
+      <research-supervisor-select (onSelected)="onSupervisorSelected($event)"
+                            (onDeSelected)="onSupervisorDeSelected($event)"></research-supervisor-select>
+
+      <!-- Update filters -->
+      <div class="text-right">
+        <br>
+        <button class="btn btn-primary" (click)="updateFilters()">Update</button>
+      </div>
+    </div>
+  </bs-modal-body>
+</bs-modal>

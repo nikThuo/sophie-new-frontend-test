@@ -1,0 +1,16 @@
+{
+  "name": "sophie/frontend",
+  "description": "Sophie RMS",
+  "authors": [
+    {
+      "name": "Magani Felix",
+      "email": "felixandego@gmail.com"
+    }
+  ],
+  "require-dev": {
+    "deployer/deployer": "3.3.0"
+  },
+  "scripts": {
+    "deploy": "\"vendor/bin/dep\" deploy:production"
+  }
+}

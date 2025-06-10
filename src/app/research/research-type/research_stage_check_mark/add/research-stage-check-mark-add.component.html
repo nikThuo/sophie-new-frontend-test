@@ -1,0 +1,29 @@
+<div class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+    <!-- Title -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">Title</label>
+      <input class="form-control" formControlName="title">
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">Description</label>
+      <textarea class="form-control" formControlName="description" rows="2"></textarea>
+    </div>
+
+    <!-- Has input -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">
+        <input formControlName="hasInput" type="checkbox"> Enable text input
+      </label>
+    </div>
+  </form>
+  <br>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="add()"
+            [disabled]="form.invalid">ADD
+    </button>
+  </div>
+</div>

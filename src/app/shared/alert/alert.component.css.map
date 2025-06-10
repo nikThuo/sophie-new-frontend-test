@@ -1,0 +1,7 @@
+{
+"version": 3,
+"mappings": ";;;AAEA,UAAU;EACR,MAAM,EAAE,MAAM;EACd,UAAU,EAAE,IAAI;;AAGlB,WAAW;EACT,cAAc,EAAE,MAAM",
+"sources": ["alert.component.scss"],
+"names": [],
+"file": "alert.component.css"
+}

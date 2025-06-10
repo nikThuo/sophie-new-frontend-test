@@ -1,0 +1,7 @@
+{
+"version": 3,
+"mappings": "AAAA,eAAe;EACb,KAAK,EAAE,IAAI",
+"sources": ["browse-report.component.scss"],
+"names": [],
+"file": "browse-report.component.css"
+}

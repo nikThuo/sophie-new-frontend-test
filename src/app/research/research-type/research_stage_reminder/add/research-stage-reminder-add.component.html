@@ -1,0 +1,23 @@
+<div class="app-content app-text-small app-text-secondary">
+  <form [formGroup]="form" class="form">
+
+
+    <!-- Description -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">Message</label>
+      <textarea class="form-control" formControlName="message" rows="2"></textarea>
+    </div>
+
+    <!-- Time After Stage State -->
+    <div class="form-group">
+      <label class="app-text-small app-text-secondary">Time After Stage Start(Months)</label>
+      <input type="number" class="form-control" formControlName="timeAfterStageStart">
+    </div>
+  </form>
+  <br>
+  <div class="text-right">
+    <button class="btn btn-primary" (click)="add()"
+            [disabled]="form.invalid">ADD
+    </button>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<div class="app-card">
+  <div class="research-stage text-center">
+    <div class="options">
+      <i (click)="showModalInfo(_researchStageUpload.description)"
+         class="material-icons app-text-large click-able option">info_outline</i>
+      <i *ngIf="studentUpload != null" (click)="showComments()" class="material-icons app-text-large click-able option">chat_bubble_outline</i>
+      <span *ngIf="studentUpload != null && studentUpload.commentCount > 0" class="app-text-medium app-text-secondary">{{studentUpload.commentCount}}</span>
+      <i *ngIf="studentUpload != null" (click)="downloadFile()"
+         class="material-icons app-text-large click-able option">file_download</i>
+    </div>
+    <div class="app-section text-center">
+
+      <!-- Upload progress -->
+      <div class="upload-progress" *ngIf="progress > 0">
+        <span class="app-text-medium">{{progress}}%</span>
+      </div>
+
+      <!-- Upload icon -->
+      <div *ngIf="inputEnabled">
+        <label
+          *ngIf="(file == null && _researchStageUpload.studentUpload == null) || (file == null && studentUpload.status == 'rejected')"
+          class="custom-file-upload">
+          <input type="file" (change)="selectFile($event)"/>
+          <i class="material-icons app-text-very-large click-able app-text-action">file_upload</i>
+        </label>
+      </div>
+
+    </div>
+    <span class="app-text-medium app-text-primary">{{_researchStageUpload.title}}</span>
+    <br>
+    <div>
+    </div>
+
+    <!-- File info -->
+    <div class="file-info" *ngIf="file != null">
+      <span class="app-text-medium app-text-secondary"> {{file.name}} </span><br>
+      <span> <b>{{fileSize}}</b> </span><br>
+    </div>
+
+    <div *ngIf="_researchStageUpload.studentUpload != null && file == null" class="file-info">
+      <span
+        class="app-text-medium app-text-secondary"> {{_researchStageUpload.studentUpload.upload.fileName}} </span><br>
+      <span> <b>{{fileSize}}</b> </span><br>
+    </div>
+    <br>
+    <div *ngIf="studentUpload == null">
+      <span class="app-text-secondary app-text-small text-uppercase">{{_researchStageUpload.type}}</span>
+    </div>
+
+    <!-- Upload action -->
+    <div class="status-action" *ngIf="studentUpload != null && studentUpload.status == 'waiting' && _isSupervisor">
+      <button (click)="updateStatus('approved')" class="btn btn-green" [disabled]="progressStatus.loading">Approve
+      </button>
+      <button (click)="updateStatus('rejected')" class="btn btn-red" [disabled]="progressStatus.loading">Reject</button>
+    </div>
+
+    <!-- Upload Status -->
+    <div *ngIf="studentUpload != null" class="upload-status">
+      <span class="app-text-medium text-uppercase text-center"
+            [ngClass]="{'green': studentUpload.status == 'approved', 'yellow':  studentUpload.status == 'waiting', 'red':  studentUpload.status == 'rejected'}">
+        {{studentUpload.status}}
+      </span>
+    </div>
+
+    <!-- Error content -->
+    <div class="error-content" *ngIf="uploadingProgress.failure">
+      <span class="app-text-small error">{{uploadingProgress.message}}</span>
+    </div>
+    <div class="error-content" *ngIf="progressStatus.failure">
+      <span class="app-text-small error">{{progressStatus.message}}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Modal info -->
+<bs-modal #modalInfo>
+  <bs-modal-header [showDismiss]="true">
+    <span class="app-text-primary app-text-large">Upload description</span>
+  </bs-modal-header>
+  <bs-modal-body>
+    <div class="app-content">
+      <span class="app-text-medium app-text-secondary">{{info}}</span>
+    </div>
+  </bs-modal-body>
+</bs-modal>
+
+<!-- Modal Comments -->
+<bs-modal #modalComments>
+  <bs-modal-header [showDismiss]="true">
+    <span class="app-text-primary app-text-large">Upload comments</span>
+  </bs-modal-header>
+  <bs-modal-body>
+    <upload-comments *ngIf="studentUpload != null" #uploadComments [studentUploadId]="studentUpload.id"
+                     [researchId]="_researchId"
+                     (onCommentCountUpdate)="onCommentCountUpdated($event)"></upload-comments>
+  </bs-modal-body>
+</bs-modal>
