@@ -7,7 +7,7 @@ COPY . .
 # Install Angular CLI and dependencies
 RUN npm install -g @angular/cli@1.7.4
 RUN npm install typescript@2.6.2 --save-dev
-RUN npm install @types/node@4.8.0 --save-dev
+RUN npm install @types/node@8.10.66 --save-dev
 RUN npm install --legacy-peer-deps
 
 # Build the Angular app for production
