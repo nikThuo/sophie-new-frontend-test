@@ -5,14 +5,14 @@ WORKDIR /app
 COPY . .
 
 # Install exact Angular CLI version globally
-RUN npm install -g @angular/cli
+# RUN npm install -g @angular/cli
 
 # Install TypeScript & Node types at safe versions
 # RUN npm install typescript@3.9.10 --save-dev
 # RUN npm install @types/node@8.10.66 --save-dev
 
 # Install dependencies using legacy-peer-deps to avoid incompatibility
-# RUN npm install --legacy-peer-deps
+RUN npm install
 
 # Build Angular app for production
 RUN npm run build:prod
