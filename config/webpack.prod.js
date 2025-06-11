@@ -164,9 +164,9 @@ module.exports = function (env) {
           'NODE_ENV': JSON.stringify(METADATA.ENV),
           'HMR': METADATA.HMR,
         },
-        'BASE_URL': "'https://juba.strathmore.edu/rms-backend/v0'",
+        'BASE_URL': "'https://emsingi.com/portal/v0'",
         'CAS_URL': "'https://su-sso.strathmore.edu/cas-prd'",
-        'CAS_SERVICE_URL': "'https://juba.strathmore.edu/rms-frontend/login/strathmore'"
+        'CAS_SERVICE_URL': "'https://emsingi.com/login/strathmore'"
       }),
 
       /**
