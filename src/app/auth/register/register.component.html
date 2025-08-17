@@ -1,0 +1,159 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-6 col-md-offset-3">
+      <div class="panel panel-default">
+        <div class="panel-heading">
+          <h3 class="panel-title">Create Account</h3>
+        </div>
+        <div class="panel-body">
+          
+          <!-- Success Message -->
+          <div *ngIf="registrationSuccessMessage" class="alert alert-success">
+            {{ registrationSuccessMessage }}
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="registrationErrorMessage" class="alert alert-danger">
+            {{ registrationErrorMessage }}
+          </div>
+
+          <form (ngSubmit)="register()" #registrationForm="ngForm">
+            
+            <!-- First Name -->
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" 
+                     class="form-control" 
+                     id="firstName"
+                     [formControl]="firstNameFormControl"
+                     placeholder="Enter your first name">
+              <div *ngIf="firstNameFormControl.hasError('required') && firstNameFormControl.touched" 
+                   class="text-danger">
+                First name is required
+              </div>
+              <div *ngIf="firstNameFormControl.hasError('minlength') && firstNameFormControl.touched" 
+                   class="text-danger">
+                First name must be at least 2 characters
+              </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" 
+                     class="form-control" 
+                     id="lastName"
+                     [formControl]="lastNameFormControl"
+                     placeholder="Enter your last name">
+              <div *ngIf="lastNameFormControl.hasError('required') && lastNameFormControl.touched" 
+                   class="text-danger">
+                Last name is required
+              </div>
+              <div *ngIf="lastNameFormControl.hasError('minlength') && lastNameFormControl.touched" 
+                   class="text-danger">
+                Last name must be at least 2 characters
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" 
+                     class="form-control" 
+                     id="email"
+                     [formControl]="emailFormControl"
+                     placeholder="Enter your email address">
+              <div *ngIf="emailFormControl.hasError('required') && emailFormControl.touched" 
+                   class="text-danger">
+                Email is required
+              </div>
+              <div *ngIf="emailFormControl.hasError('pattern') && emailFormControl.touched" 
+                   class="text-danger">
+                Please enter a valid email address
+              </div>
+            </div>
+
+            <!-- ID Number -->
+            <div class="form-group">
+              <label for="idNumber">ID Number</label>
+              <input type="text" 
+                     class="form-control" 
+                     id="idNumber"
+                     [formControl]="idNumberFormControl"
+                     placeholder="Enter your ID number">
+              <div *ngIf="idNumberFormControl.hasError('required') && idNumberFormControl.touched" 
+                   class="text-danger">
+                ID number is required
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" 
+                     class="form-control" 
+                     id="password"
+                     [formControl]="passwordFormControl"
+                     placeholder="Enter your password">
+              <div *ngIf="passwordFormControl.hasError('required') && passwordFormControl.touched" 
+                   class="text-danger">
+                Password is required
+              </div>
+              <div *ngIf="passwordFormControl.hasError('minlength') && passwordFormControl.touched" 
+                   class="text-danger">
+                Password must be at least 8 characters
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" 
+                     class="form-control" 
+                     id="confirmPassword"
+                     [formControl]="confirmPasswordFormControl"
+                     placeholder="Confirm your password">
+              <div *ngIf="confirmPasswordFormControl.hasError('required') && confirmPasswordFormControl.touched" 
+                   class="text-danger">
+                Please confirm your password
+              </div>
+            </div>
+
+            <!-- User Type -->
+            <div class="form-group">
+              <label>Account Type</label>
+              <div class="checkbox">
+                <label>
+                  <input type="checkbox" [formControl]="isStudentFormControl"> Student
+                </label>
+              </div>
+              <div class="checkbox">
+                <label>
+                  <input type="checkbox" [formControl]="isSupervisorFormControl"> Supervisor
+                </label>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-group">
+              <button type="submit" 
+                      class="btn btn-primary btn-block"
+                      [disabled]="!registrationForm.form.valid || registrationLoading">
+                <span *ngIf="registrationLoading" class="glyphicon glyphicon-refresh spinning"></span>
+                {{ registrationLoading ? 'Creating Account...' : 'Create Account' }}
+              </button>
+            </div>
+
+            <!-- Login Link -->
+            <div class="text-center">
+              <p>Already have an account? 
+                <a href="#" (click)="navigateToLogin()">Login here</a>
+              </p>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

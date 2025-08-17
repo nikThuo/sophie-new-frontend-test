@@ -134,7 +134,7 @@ module.exports = function (options) {
           'NODE_ENV': JSON.stringify(METADATA.ENV),
           'HMR': METADATA.HMR,
         },
-        'BASE_URL': "'http://localhost:8000/v0'",
+        'BASE_URL': "'https://vumbua.org/portal/v0'",
         'CAS_URL': "'https://su-sso.strathmore.edu/cas-prd'",
         'CAS_SERVICE_URL': "'http://localhost:3000/login/strathmore'"
       }),

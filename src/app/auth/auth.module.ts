@@ -1,5 +1,6 @@
 import {NgModule} from "@angular/core";
 import {LoginComponent} from "./login/login.component";
+import {RegisterComponent} from "./register/register.component";
 import {authRouting} from "./auth.routes";
 import {SharedModule} from "../shared/shared.module";
 import {ForgotPasswordComponent} from "./forgot-password/forgot-password.component";
@@ -15,6 +16,7 @@ import {LoginStrathmoreComponent} from "./login-strathmore/login-strathmore.comp
 
   declarations: [
     LoginComponent,
+    RegisterComponent,
     ForgotPasswordComponent,
     PasswordResetComponent,
     WelcomeComponent,

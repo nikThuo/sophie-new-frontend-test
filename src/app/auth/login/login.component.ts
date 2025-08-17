@@ -18,31 +18,11 @@ const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA
 export class LoginComponent {
 
 
-  private user: any = {
-    firstName: '',
-    lastName: '',
-    avatar: {
-      linkNormal: null
-    },
-    email: {
-      email: ''
-    }
-  };
-
-  private loginCreated: boolean = false;
-  private checkEmail: boolean = false;
-
-
-  //Login email
-  private email: any = null;
+  //Login credentials
   private emailFormControl: FormControl;
-  private loginEmailLoading: boolean = false;
-  private loginEmailErrorMessage: string = null;
-
-  //Login password
   private passwordFormControl: FormControl;
-  private loginPasswordLoading: boolean = false;
-  private loginPasswordErrorMessage: string = null;
+  private loginLoading: boolean = false;
+  private loginErrorMessage: string = null;
 
   constructor(private loginService: LoginService, private authService: AuthService,
               private router: Router) {
@@ -60,61 +40,24 @@ export class LoginComponent {
       Validators.required]);
   }
 
-  public loginEmail() {
-    this.email = this.emailFormControl.value;
-    this.loginEmailLoading = true;
-    this.loginEmailErrorMessage = null;
-
-    this.loginService.loginEmail(this.email)
-      .subscribe(
-        data => this.onSuccessLoginEmail(data),
-        error => this.onFailLoginEmail(error)
-      );
-  }
-
-  private onSuccessLoginEmail(data: any) {
-    this.loginEmailLoading = false;
-    this.user = data.user;
-    this.loginCreated = data.login_created;
-    if (!this.loginCreated) {
-      this.loginEmailErrorMessage = "Login not created yet for this account.";
-      this.checkEmail = true;
-    }
-  }
-
-  private onFailLoginEmail(error: any) {
-    this.loginEmailLoading = false;
-
-    switch (error.status) {
-      case 404:
-        this.loginEmailErrorMessage = "Account not found.";
-        break;
-      case 400:
-        this.loginEmailErrorMessage = "Please double check your email";
-        break;
-      default:
-        this.loginEmailErrorMessage = AppService.DEFAULT_ERROR_MESSAGE();
-    }
-  }
-
-  public loginPassword() {
-    this.loginPasswordLoading = true;
-    this.loginPasswordErrorMessage = null;
+  public login() {
+    this.loginLoading = true;
+    this.loginErrorMessage = null;
 
     let params = {
-      'email': this.email,
+      'email': this.emailFormControl.value,
       'password': this.passwordFormControl.value
     };
 
     this.loginService.loginPassword(params)
       .subscribe(
-        data => this.onSuccessLoginPassword(data),
-        error => this.onFailLoginPassword(error)
+        data => this.onSuccessLogin(data),
+        error => this.onFailLogin(error)
       );
   }
 
-  private onSuccessLoginPassword(data: any) {
-    this.loginPasswordLoading = false;
+  private onSuccessLogin(data: any) {
+    this.loginLoading = false;
 
     let user = data.user;
     let token = data.session.apiToken;
@@ -124,15 +67,25 @@ export class LoginComponent {
     this.router.navigate([redirect]);
   }
 
-  private onFailLoginPassword(error: any) {
-    this.loginPasswordLoading = false;
+  private onFailLogin(error: any) {
+    this.loginLoading = false;
 
     switch (error.status) {
       case 401:
-        this.loginPasswordErrorMessage = "Wrong password. Please try again.";
+        this.loginErrorMessage = "Invalid email or password. Please try again.";
+        break;
+      case 404:
+        this.loginErrorMessage = "Account not found.";
+        break;
+      case 400:
+        this.loginErrorMessage = "Please check your email and password.";
         break;
       default:
-        this.loginPasswordErrorMessage = AppService.DEFAULT_ERROR_MESSAGE();
+        this.loginErrorMessage = AppService.DEFAULT_ERROR_MESSAGE();
     }
+  }
+
+  public navigateToRegister() {
+    this.router.navigate(['/register']);
   }
 }

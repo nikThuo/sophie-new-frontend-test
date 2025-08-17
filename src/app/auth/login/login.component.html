@@ -7,65 +7,64 @@
     <span class="app-icon-small app-text-secondary">Strathmore University</span>
     <br>
     <br>
-    <div>
-      <!--Login Email-->
-      <div *ngIf="!loginCreated">
-        <!-- email field -->
-        <span class="app-text-medium app-text-secondary">Email</span>
-        <form class="form">
-          <div class="form-group">
-            <input tabindex="1" class="form-control" [formControl]="emailFormControl" [disabled]="loginEmailLoading">
-            <div class="alert" *ngIf="emailFormControl.hasError('pattern')">
-              Please enter a valid email address
-            </div>
-          </div>
-        </form>
-        <alert [msg]="loginEmailErrorMessage"></alert>
-        <div *ngIf="checkEmail">
-          <span class="app-text-small success">Please check your email for a password reset link.</span>
+    
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <!-- Email field -->
+      <span class="app-text-medium app-text-secondary">Email</span>
+      <div class="form-group">
+        <input tabindex="1" 
+               class="form-control" 
+               type="email"
+               [formControl]="emailFormControl" 
+               [disabled]="loginLoading"
+               placeholder="Enter your email">
+        <div class="alert" *ngIf="emailFormControl.hasError('pattern') && emailFormControl.touched">
+          Please enter a valid email address
         </div>
-        <br>
-
-        <!-- Continue button -->
-        <div class="text-center">
-          <button tabindex="2" class="btn btn-primary" (click)="loginEmail()"
-                  [disabled]="emailFormControl.hasError('pattern') || emailFormControl.hasError('required') || loginEmailLoading">
-            Continue
-          </button>
+        <div class="alert" *ngIf="emailFormControl.hasError('required') && emailFormControl.touched">
+          Email is required
         </div>
       </div>
 
-
-      <!--Login Password-->
-      <div *ngIf="loginCreated">
-        <div class="text-center">
-          <!-- Avatar -->
-          <img *ngIf="user.avatar.linkNormal" class="app-icon-large app-icon-avatar app-view"
-               [src]="user.avatar.linkNormal"/><br>
-          <img *ngIf="!user.avatar.linkNormal" class="app-icon-large app-icon-avatar app-view"
-               src="../../../images/default_avatar.png"/><br>
-
-          <!-- Name -->
-          <span class="app-text-primary app-text-medium app-view">{{user.firstName}} {{user.lastName}}</span><br>
-          <span class="app-text-secondary app-text-small app-view">{{user.email.email}}</span><br>
-        </div>
-        <span class="app-text-medium app-text-secondary">Password</span>
-        <form class="form">
-          <div class="form-group">
-            <input class="form-control" type="password" [formControl]="passwordFormControl"
-                   [disabled]="loginPasswordLoading">
-          </div>
-        </form>
-        <a routerLink="/forgot-password">Forgot password?</a>
-        <alert [msg]="loginPasswordErrorMessage"></alert>
-
-        <!-- Login button -->
-        <div class="text-center">
-          <button class="btn btn-primary" (click)="loginPassword()"
-                  [disabled]="passwordFormControl.hasError('required') || loginPasswordLoading">Login
-          </button>
+      <!-- Password field -->
+      <span class="app-text-medium app-text-secondary">Password</span>
+      <div class="form-group">
+        <input tabindex="2"
+               class="form-control" 
+               type="password" 
+               [formControl]="passwordFormControl"
+               [disabled]="loginLoading"
+               placeholder="Enter your password">
+        <div class="alert" *ngIf="passwordFormControl.hasError('required') && passwordFormControl.touched">
+          Password is required
         </div>
       </div>
-    </div>
+
+      <!-- Error message -->
+      <alert [msg]="loginErrorMessage"></alert>
+
+      <!-- Forgot password link -->
+      <div class="text-left">
+        <a routerLink="/auth/forgot-password">Forgot password?</a>
+      </div>
+      <br>
+
+      <!-- Login button -->
+      <div class="text-center">
+        <button type="submit"
+                class="btn btn-primary" 
+                [disabled]="!loginForm.form.valid || loginLoading">
+          <span *ngIf="loginLoading" class="glyphicon glyphicon-refresh spinning"></span>
+          {{ loginLoading ? 'Signing in...' : 'Login' }}
+        </button>
+      </div>
+
+      <!-- Register link -->
+      <div class="text-center" style="margin-top: 20px;">
+        <p>Don't have an account? 
+          <a href="#" routerLink="/register">Register here</a>
+        </p>
+      </div>
+    </form>
   </div>
 </div>
