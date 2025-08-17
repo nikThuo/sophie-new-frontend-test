@@ -105,7 +105,7 @@ export class RegisterComponent {
     
     // Optionally redirect to login page after a delay
     setTimeout(() => {
-      this.router.navigate(['/auth/login']);
+      this.router.navigate(['/login']);
     }, 2000);
   }
 

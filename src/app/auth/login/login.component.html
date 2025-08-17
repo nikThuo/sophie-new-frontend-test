@@ -1,13 +1,13 @@
 <div class="app-container">
 
   <!-- Card -->
-  <div class="app-card">
-    <span class="app-text-primary app-text-large">Access your Sophie account</span>
-    <br>
-    <span class="app-icon-small app-text-secondary">Strathmore University</span>
-    <br>
-    <br>
-    
+  <div class="app-card auth-card">
+    <div class="auth-brand text-center">
+      <img class="brand-logo" src="../../../images/strathmore_logo.png" alt="Strathmore University">
+      <div class="app-text-title app-text-large">Strathmore University</div>
+      <div class="app-text-secondary">Sophie Portal</div>
+    </div>
+
     <form (ngSubmit)="login()" #loginForm="ngForm">
       <!-- Email field -->
       <span class="app-text-medium app-text-secondary">Email</span>
