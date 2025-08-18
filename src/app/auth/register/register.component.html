@@ -1,18 +1,18 @@
 <div class="app-container">
   <div class="app-card auth-card">
     <div class="auth-brand text-center">
-      <img class="brand-logo" src="../../../images/strathmore_logo.png" alt="Strathmore University">
+      <img class="brand-logo" src="../../../images/vumbua.webp" alt="Strathmore University">
       <div class="app-text-title app-text-large">Strathmore University</div>
       <div class="app-text-secondary">Create your Sophie account</div>
     </div>
           
           <!-- Success Message -->
-          <div *ngIf="registrationSuccessMessage" class="alert alert-success">
+          <div *ngIf="registrationSuccessMessage" class="alert alert-success" style="margin-top: 10px; color: green;">
             {{ registrationSuccessMessage }}
           </div>
 
           <!-- Error Message -->
-          <div *ngIf="registrationErrorMessage" class="alert alert-danger">
+          <div *ngIf="registrationErrorMessage" class="alert alert-danger" style="margin-top: 10px; color: red;">
             {{ registrationErrorMessage }}
           </div>
 
@@ -70,6 +70,10 @@
                    class="text-danger">
                 Please enter a valid email address
               </div>
+              <!-- API Error for email field -->
+              <div *ngIf="fieldErrors['email']" class="text-danger">
+                <div *ngFor="let error of fieldErrors['email']">{{ error }}</div>
+              </div>
             </div>
 
             <!-- ID Number -->
@@ -83,6 +87,10 @@
               <div *ngIf="idNumberFormControl.hasError('required') && idNumberFormControl.touched" 
                    class="text-danger">
                 ID number is required
+              </div>
+              <!-- API Error for idNumber field -->
+              <div *ngIf="fieldErrors['idNumber']" class="text-danger">
+                <div *ngFor="let error of fieldErrors['idNumber']">{{ error }}</div>
               </div>
             </div>
 
@@ -101,6 +109,10 @@
               <div *ngIf="passwordFormControl.hasError('minlength') && passwordFormControl.touched" 
                    class="text-danger">
                 Password must be at least 8 characters
+              </div>
+              <!-- API Error for password field -->
+              <div *ngIf="fieldErrors['password']" class="text-danger">
+                <div *ngFor="let error of fieldErrors['password']">{{ error }}</div>
               </div>
             </div>
 

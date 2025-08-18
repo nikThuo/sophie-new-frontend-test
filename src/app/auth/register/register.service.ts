@@ -30,7 +30,7 @@ export class RegisterService {
 
   private handleError(error: any) {
     console.error(error);
-    let errMessage = ErrorService.getErrorMessage(error);
-    return Observable.throw(errMessage);
+    // Return the original error object to preserve API response details
+    return Observable.throw(error);
   }
 }

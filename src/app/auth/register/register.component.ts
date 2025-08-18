@@ -18,6 +18,7 @@ export class RegisterComponent {
   private registrationLoading: boolean = false;
   private registrationErrorMessage: string = null;
   private registrationSuccessMessage: string = null;
+  private fieldErrors: {[key: string]: string[]} = {};
 
   // Form controls
   private emailFormControl: FormControl;
@@ -80,6 +81,7 @@ export class RegisterComponent {
     this.registrationLoading = true;
     this.registrationErrorMessage = null;
     this.registrationSuccessMessage = null;
+    this.fieldErrors = {};
 
     const registrationData = {
       email: this.emailFormControl.value,
@@ -111,20 +113,73 @@ export class RegisterComponent {
 
   private onFailRegistration(error: any) {
     this.registrationLoading = false;
+    this.fieldErrors = {};
+    this.registrationErrorMessage = null;
 
-    switch (error.status) {
-      case 400:
-        this.registrationErrorMessage = "Invalid registration data. Please check your inputs.";
-        break;
-      case 409:
-        this.registrationErrorMessage = "An account with this email already exists.";
-        break;
-      case 422:
-        this.registrationErrorMessage = "Please check that all required fields are filled correctly.";
-        break;
-      default:
-        this.registrationErrorMessage = AppService.DEFAULT_ERROR_MESSAGE();
+    console.log('Raw error:', error);
+
+    // Case 1: legacy Response with _body (stringified JSON)
+    if (error && error._body) {
+      try {
+        const errorBody = JSON.parse(error._body);
+        this.processErrorBody(errorBody);
+        return;
+      } catch (e) {
+        console.error('Failed to parse error body', e);
+      }
     }
+
+    // Case 2: HttpErrorResponse-like shape with error property
+    if (error && error.error) {
+      this.processErrorBody(error.error);
+      return;
+    }
+
+    // Case 3: plain string message
+    if (typeof error === 'string') {
+      this.registrationErrorMessage = error;
+      return;
+    }
+
+    // Fallback
+    this.registrationErrorMessage = AppService.DEFAULT_ERROR_MESSAGE();
+  }
+
+  private processErrorBody(errorBody: any) {
+    console.log('Processing error body:', errorBody);
+
+    if (!errorBody) {
+      this.registrationErrorMessage = AppService.DEFAULT_ERROR_MESSAGE();
+      return;
+    }
+
+    // Multiple validation errors
+    if (Array.isArray(errorBody)) {
+      errorBody.forEach(err => {
+        if (err.field && err.message) {
+          if (!this.fieldErrors[err.field]) {
+            this.fieldErrors[err.field] = [];
+          }
+          this.fieldErrors[err.field].push(err.message);
+        }
+      });
+      return;
+    }
+
+    // Single field error
+    if (errorBody.field && errorBody.message) {
+      this.fieldErrors[errorBody.field] = [errorBody.message];
+      return;
+    }
+
+    // General message error
+    if (errorBody.message) {
+      this.registrationErrorMessage = errorBody.message;
+      return;
+    }
+
+    // Unknown shape
+    this.registrationErrorMessage = AppService.DEFAULT_ERROR_MESSAGE();
   }
 
   public navigateToLogin() {
