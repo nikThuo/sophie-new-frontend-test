@@ -15,7 +15,7 @@ export class AuthGuard implements CanActivate {
     // Store the attempted URL for redirecting
     this.authService.redirectUrl = state.url;
 
-    this.router.navigate(['/welcome']);
+    this.router.navigate(['/login']);
     return false;
   }
 }

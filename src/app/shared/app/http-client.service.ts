@@ -61,7 +61,7 @@ export class HttpClient{
         this.authService.logout();
 
         //Redirect to login
-        this.router.navigate(['/welcome']);
+        this.router.navigate(['/login']);
         return Observable.empty();
       } else {
         return Observable.throw(err);

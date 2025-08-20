@@ -56,6 +56,6 @@ export class LoginStrathmoreComponent {
   }
 
   private cancel(){
-    this.router.navigate(['/welcome']);
+    this.router.navigate(['/login']);
   }
 }

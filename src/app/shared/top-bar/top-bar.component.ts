@@ -69,7 +69,7 @@ export class TopBarComponent {
   logout() {
     this.authService.logout();
     this.isLoggedIn = false;
-    this.router.navigate(['/welcome']);
+    this.router.navigate(['/login']);
   }
 
   checkProfileCompletion() {
