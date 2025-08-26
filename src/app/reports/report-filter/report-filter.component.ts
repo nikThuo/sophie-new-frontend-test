@@ -72,7 +72,7 @@ export class ReportFilterComponent implements OnInit{
           //Add research type any first as default value
           this.researchTypes.push(this.getResearchTypeAny());
 
-          //Add load research types
+          //Add load Product Development Stage
           for (let i = 0; i < data.length; ++i) {
             let item = data[i];
             let researchType = new ResearchType();

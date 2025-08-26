@@ -12,11 +12,11 @@
           </a>
           <a routerLink="/academic-units" routerLinkActive="active-menu">
             <svg-icon [src]="'../../../images/ic_academic_unit.svg'" class="menu-icon app-icon-light"></svg-icon>
-            Academic units
+            Product Assessment Organisations
           </a>
           <a routerLink="/degrees" routerLinkActive="active-menu">
             <svg-icon [src]="'../../../images/ic_degree.svg'" class="menu-icon app-icon-light"></svg-icon>
-            Degrees
+            Sectors
           </a>
           <a *ngIf="user != null && user.role == 'super_admin'" routerLink="/admin" routerLinkActive="active-menu">
             <svg-icon [src]="'../../../images/ic_admin.svg'" class="menu-icon app-icon-light"></svg-icon>
